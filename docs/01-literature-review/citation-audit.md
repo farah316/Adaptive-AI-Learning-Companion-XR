@@ -1,0 +1,29 @@
+# Citation and Evidence Audit
+
+This document ensures that theoretical concepts, terminology, design decisions,
+research-gap claims, and evaluation choices used in the thesis are traceable to
+appropriate academic evidence.
+
+| ID | Concept / Claim | Evidence Required | Primary Source(s) | How Used in Thesis | Status |
+|---|---|---|---|---|---|
+| C01 | Supportive interaction style | Motivational/emotional support and pedagogical-agent literature | To verify | Foundation for supportive AI behaviour | In progress |
+| C02 | Directive interaction style | Instructional guidance, scaffolding and cognitive-load literature | To verify | Foundation for structured/direct AI guidance | In progress |
+| C03 | Socratic interaction style | Socratic tutoring/questioning literature | To verify | Foundation for reflective questioning behaviour | In progress |
+| C04 | AI learning companion | Learning-companion and pedagogical-agent literature | To verify | Definition and system role | In progress |
+| C05 | Adaptive interaction | Adaptive tutoring/pedagogical-agent literature | To verify | Adaptation mechanism | In progress |
+| C06 | LLM-based educational dialogue | Generative-AI/LLM education literature | To verify | AI conversational component | In progress |
+| C07 | XR learning environment | XR education literature | To verify | Immersive learning context | In progress |
+| C08 | Voice-based interaction | Conversational/embodied-agent and XR literature | To verify | Voice interaction design | In progress |
+| C09 | Research gap | Multiple relevant studies/reviews required | To verify | Thesis motivation and contribution | In progress |
+| C10 | Evaluation measures | Validated HCI/education measures where applicable | To verify | User evaluation | In progress |
+
+## Rule
+
+No theoretical concept, research-gap statement, or literature-based design claim
+will be presented as established knowledge without a traceable source.
+
+A distinction will be maintained between:
+
+1. claims directly supported by prior literature,
+2. design decisions derived from literature,
+3. assumptions or design choices introduced specifically for this thesis.
