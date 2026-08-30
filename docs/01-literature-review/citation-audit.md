@@ -6,7 +6,7 @@ appropriate academic evidence.
 
 | ID | Concept / Claim | Evidence Required | Primary Source(s) | How Used in Thesis | Status |
 |---|---|---|---|---|---|
-| C01 | Supportive interaction style | Motivational/emotional support and pedagogical-agent literature | To verify | Foundation for supportive AI behaviour | In progress |
+| C01 | Supportive interaction style | Motivational/emotional support and pedagogical-agent literature | Lang et al. (2024), DOI: 10.1177/07356331241263598 | Provides evidence for using supportive behaviour in a pedagogical agent; supports encouragement, reassurance, and emotional support as part of the companion’s interaction design | Verified - additional foundational sources still to be added |
 | C02 | Directive interaction style | Instructional guidance, scaffolding and cognitive-load literature | To verify | Foundation for structured/direct AI guidance | In progress |
 | C03 | Socratic interaction style | Socratic tutoring/questioning literature | To verify | Foundation for reflective questioning behaviour | In progress |
 | C04 | AI learning companion | Learning-companion and pedagogical-agent literature | To verify | Definition and system role | In progress |
