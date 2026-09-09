@@ -342,27 +342,49 @@ Further investigation of the controller interactor and selection configuration i
 
 ---
 
-## 18. Planned Meaningful XR Interaction
+## 18. Planned Movable Conversation Interface
 
-The temporary TestObject is intended only for technical interaction testing.
+The temporary `TestObject` is currently being used only to investigate XR grab interaction.
 
-Once grabbing is functioning correctly, the planned next step is to replace the generic test object with a **grabbable Learning Card**.
+Rather than introducing a fixed-question learning object, the planned interaction direction is to develop a **movable Conversation Panel** that supports the learner's free-form interaction with the AI learning companion.
 
-The Learning Card could contain a learning question or challenge that the learner physically picks up inside the XR environment.
+The learner will not be restricted to predefined questions or topics. Instead, the learner will be able to ask their own educational questions, while the conversation interface displays the learner's input and the AI companion's response.
 
-For example:
+A possible interaction flow is:
 
-> **Learning Challenge**  
-> Why do objects fall toward the Earth?
+`Learner speaks or enters a question → Learner input appears on the panel → AI companion generates a response → Companion response appears on the panel`
 
-This provides a potential connection between:
+The panel is intended to function as a world-space interface inside the XR environment.
 
-`Learner → XR Learning Object → AI Learning Companion`
+Planned information displayed on the panel may include:
 
-The Learning Card is currently a planned design direction and has **not yet been implemented**.
+- the learner's current or recent input,
+- the AI companion's response,
+- a small amount of recent conversation history,
+- interaction status such as `Listening`, `Thinking`, or `Speaking`.
 
-It may later be connected to the Supportive, Directive, and Socratic interaction styles after the conversational AI components are implemented.
+The panel is also intended to support XR spatial interaction.
 
+The learner should be able to:
+
+1. grab the panel,
+2. reposition it within the XR learning environment,
+3. place it at a comfortable viewing position,
+4. release it and continue the learning conversation.
+
+This concept is inspired by movable spatial interface windows commonly used in immersive XR systems.
+
+The purpose of the grab interaction is therefore not to add an unrelated XR feature, but to allow the learner to control the placement of the conversation interface within the learning environment.
+
+A possible implementation direction is:
+
+`World Space Canvas → Conversation UI → Collider → Rigidbody → XR Grab Interactable`
+
+The current `TestObject` may be used to validate the required grab interaction before the same interaction behaviour is applied to the conversation panel.
+
+At this stage, the movable Conversation Panel remains a **planned design feature** and has not yet been implemented or evaluated.
+
+No claim is currently made that this interface improves learning outcomes or usability. Its usefulness will need to be examined through later prototype testing and evaluation.
 ---
 
 # Development Outcome: 7–9 September 2026
@@ -386,14 +408,16 @@ The main outcome of this three-day development period was the transition from a 
 
 ### In Progress
 
-- controller-based object grabbing
 - XR learning-object interaction
 
 ### Planned Next
 
-- complete grab interaction configuration
-- replace the temporary TestObject with a Learning Card
-- test the Learning Card on Meta Quest 3S
-- define the first learner-companion interaction flow
-- begin connecting XR interaction with the AI companion
-- subsequently integrate LLM-based dialogue and pedagogical interaction behaviour
+- complete controller-based grab interaction
+- create a world-space Conversation Panel
+- make the Conversation Panel grabbable and repositionable
+- display learner input and AI companion responses on the panel
+- begin implementing free-form learner-companion conversation
+- integrate LLM-based dialogue
+- subsequently add voice interaction
+- implement the Supportive, Directive, and Socratic interaction styles
+- prepare the interaction for later user evaluation
