@@ -2,7 +2,7 @@
 
 ## Development Period
 
-15–16 September 2026
+13–16 September 2026
 
 ## Development Objective
 
@@ -19,7 +19,7 @@ implementing the complete conversational interaction.
 
 ---
 
-# 15 September 2026 - Conversation Panel Development
+# 13-14 September 2026 - Conversation Panel Development
 
 ## Purpose
 
@@ -62,7 +62,7 @@ connecting it to an external LLM service.
 
 ---
 
-# 16 September 2026 - Beginning LLM Integration
+# 15-16 September 2026 - Beginning LLM Integration
 
 ## Objective
 
