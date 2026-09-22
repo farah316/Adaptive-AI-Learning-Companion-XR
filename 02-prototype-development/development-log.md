@@ -84,3 +84,187 @@ Prototype development is being conducted in parallel with the literature review.
 Current literature work focuses on establishing evidence for the pedagogical interaction styles considered for the AI learning companion, including Supportive, Directive, and Socratic interaction, as well as broader literature concerning pedagogical agents, adaptive tutoring, LLM-based educational interaction, and XR learning environments.
 
 Design decisions will be progressively connected to evidence from the literature as the review develops.
+
+---
+
+## 19-22 September 2026 - Dynamic LLM Interaction, Conversation Interface, and Base Prompt Engineering
+
+### Objective
+
+The objective of this development period was to move the prototype from initial LLM configuration toward a functional text-based AI Learning Companion.
+
+The main goals were to establish dynamic learner-to-LLM communication, verify text interaction in the XR interface, improve conversation presentation, and introduce initial prompt-based behavioural control.
+
+### Development Progress
+
+The following functionality was implemented and tested:
+
+- Established dynamic communication between Unity and an LLM through a Node.js backend.
+- Connected the learner's TMP Question Input and Send button to the LLM interaction pipeline.
+- Enabled dynamically entered learner questions rather than hard-coded test questions.
+- Returned generated LLM responses to the Unity Conversation Panel.
+- Verified Meta Quest system keyboard input with the Question Input field.
+- Confirmed that the Conversation Panel could still be grabbed and moved using the Quest controller.
+- Modified the conversation display so that multiple learner-companion turns remain visible during the current session.
+- Added a Scroll View for accumulated conversation content.
+- Configured dynamic vertical content sizing and scrolling.
+- Verified that the Question Input and Send button remain accessible while conversation content is scrolled.
+- Created a separate backend prompt configuration in `prompts/basePrompt.js`.
+- Implemented Base Prompt Version 1.
+- Connected the base prompt to the backend LLM request.
+- Tested the base prompt using questions from multiple learning topics.
+
+### Current Interaction Pipeline
+
+The current text-based interaction follows:
+
+`Learner -> Question Input -> Unity -> Node.js Backend -> LLM -> Backend -> Unity -> Conversation Panel`
+
+The learner's question is entered dynamically through the interface.
+
+The backend handles communication with the LLM, while Unity manages the XR interaction and presentation layer.
+
+### Backend Architecture
+
+A Node.js backend was introduced between Unity and the LLM service.
+
+This separates the XR client from the permanent API credential and provides a backend layer that can later support:
+
+- prompt management,
+- conversational context,
+- session management,
+- persistent chat history,
+- interaction logging, and
+- educational interaction modes.
+
+During Unity Editor development, the current backend endpoint is:
+
+`http://localhost:3000/ask`
+
+This configuration works on the development computer but is not yet the final configuration for direct Meta Quest communication.
+
+### Conversation Accumulation and Scrolling
+
+The initial dynamic implementation replaced the previous visible response whenever a new question was submitted.
+
+This behaviour was modified so that multiple learner-companion turns remain visible during the current session.
+
+As the amount of conversation text increased, a Scroll View was introduced.
+
+The conversation content can now grow vertically while the visible conversation area remains constrained inside the Conversation Panel.
+
+Testing confirmed that:
+
+- multiple conversation turns remain visible,
+- vertical scrolling works,
+- conversation text remains inside the intended area, and
+- the Question Input and Send button remain accessible.
+
+### Important Conversation Limitation
+
+The current accumulated conversation represents **visible interface history**.
+
+The previous turns are not yet equivalent to conversational context available to the LLM.
+
+Therefore, the system should not yet be described as having full conversational memory.
+
+Implementing actual conversational context is the next technical priority.
+
+### Base Prompt Engineering Version 1
+
+A separate prompt configuration file was created:
+
+`prompts/basePrompt.js`
+
+The initial base prompt instructs the AI Learning Companion to:
+
+- answer learner questions directly,
+- use simple and learner-friendly language,
+- remain concise by default,
+- normally use approximately 2 to 4 short sentences,
+- provide additional detail when required,
+- support questions from different learning domains, and
+- maintain a learning-focused interaction.
+
+The Base Prompt does not yet implement the Supportive, Directive, or Socratic interaction styles.
+
+These will be developed separately.
+
+### Prompt Design Rationale
+
+The initial response-length guidance was introduced because unrestricted LLM responses could become unnecessarily long for the XR Conversation Panel.
+
+The 2-to-4-sentence guideline is currently treated as a **researcher/UX design choice** rather than a literature-derived pedagogical requirement.
+
+It may be refined through further development testing, pilot testing, and learner feedback.
+
+Separating prompt configuration from the Unity code and backend request logic also makes future interaction-style prompts easier to modify, test, compare, and document.
+
+### Base Prompt Validation
+
+Base Prompt Version 1 was tested using questions about:
+
+- machine learning,
+- photosynthesis, and
+- climate change.
+
+The tests included both relatively simple explanatory questions and a more complex multi-part question.
+
+During these development tests, the companion produced concise and educational responses across the different topics.
+
+These results represent prototype-development testing only and should not be interpreted as evidence of improved learning outcomes or learner preference.
+
+### Current Working State
+
+At the end of this development period, the prototype supports:
+
+- XR Conversation Panel interaction,
+- Meta Quest system keyboard input,
+- dynamic learner questions,
+- Unity-to-backend communication,
+- backend-to-LLM communication,
+- dynamically generated responses,
+- visible in-session conversation accumulation,
+- vertical conversation scrolling,
+- separate base-prompt configuration, and
+- initial prompt-controlled learning-focused response behaviour.
+
+### Current Limitations
+
+The following functionality is not yet implemented:
+
+- full previous-turn conversational context for the LLM,
+- persistent conversation storage,
+- New Chat functionality,
+- multiple saved chats,
+- separate user or participant histories,
+- Supportive interaction mode,
+- Directive interaction mode,
+- Socratic interaction mode,
+- direct Quest-to-backend LLM communication,
+- voice interaction, and
+- avatar speech/response synchronization.
+
+### Documentation
+
+Detailed development records for this period are preserved in:
+
+- the 19-22 September dynamic LLM, conversation, scrolling, and prompt-engineering development record,
+- LLM Integration Iteration 03 - Dynamic LLM Backend Integration,
+- LLM Integration Iteration 04 - Conversation Accumulation and Scrolling, and
+- LLM Integration Iteration 05 - Base Prompt Engineering Version 1.
+
+### Next Development Steps
+
+The immediate next priority is to implement actual conversational context so that previous dialogue can influence later LLM responses within the same chat.
+
+After this, planned development includes:
+
+- New Chat functionality,
+- persistent chat/session storage,
+- multiple chats per user or participant,
+- visible chat-history navigation,
+- Supportive, Directive, and Socratic prompt configurations,
+- direct Quest-to-backend testing,
+- voice interaction, and
+- later avatar speech and conversational behaviour.
