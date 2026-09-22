@@ -10,3 +10,100 @@ solutions.
 
 These files are preserved as historical development versions and are not
 necessarily the latest production version of the system.
+
+## Iteration History
+
+### Iteration 01 - Initial API Key Detection
+
+File: `iteration-01-initial-api-key-detection.cs`
+
+The first implementation attempted to detect the OpenAI API key from a Windows environment variable.
+
+The API key was not successfully detected by Unity using the initial approach.
+
+This iteration is preserved to document the original implementation and the problem encountered.
+
+---
+
+### Iteration 02 - User-Scope API Key Detection
+
+File: `iteration-02-user-scope-api-key-detection.cs`
+
+The environment-variable lookup was modified to explicitly use the Windows User scope.
+
+This change allowed Unity to successfully detect the API key during development.
+
+This iteration documents the solution to the API-key detection problem identified in Iteration 01.
+
+---
+
+### Iteration 03 - Dynamic LLM Backend Integration
+
+File: `iteration-03-dynamic-llm-backend-integration.md`
+
+A Node.js backend was introduced and connected to the Unity XR prototype.
+
+This iteration established the first working dynamic end-to-end interaction:
+
+`Learner Input -> Unity -> Backend -> LLM -> Backend -> Unity`
+
+Learner questions were entered dynamically through the interface rather than being hard-coded.
+
+The iteration also documents the backend architecture, relevant Unity and backend code snapshots, security rationale, successful tests, and the current localhost limitation for direct Quest communication.
+
+---
+
+### Iteration 04 - Conversation Accumulation and Scrolling
+
+File: `iteration-04-conversation-accumulation-and-scrolling.md`
+
+The conversation interface was extended so that multiple learner-companion turns remain visible during the current session.
+
+A Scroll View was introduced to keep accumulated conversation inside the available XR panel area while keeping the Question Input and Send button accessible.
+
+This iteration also documents the important distinction between visible conversation history and actual conversational context available to the LLM.
+
+---
+
+### Iteration 05 - Base Prompt Engineering Version 1
+
+File: `iteration-05-base-prompt-engineering-v1.md`
+
+A separate prompt configuration was introduced through `prompts/basePrompt.js`.
+
+Base Prompt Version 1 established common behaviour for the AI Learning Companion, including clear, learner-friendly, learning-focused, and concise responses.
+
+The prompt was connected to the Node.js backend and tested with questions about machine learning, photosynthesis, and climate change.
+
+The initial 2-to-4-sentence response guideline is documented as a researcher/UX design choice rather than a literature-derived pedagogical requirement.
+
+The Supportive, Directive, and Socratic interaction styles remain separate future development stages.
+
+---
+
+## Current Iteration Status
+
+| Iteration | Main Focus | Status |
+|---|---|---|
+| 01 | Initial API key detection | Completed - issue identified |
+| 02 | User-scope API key detection | Completed - working |
+| 03 | Dynamic LLM backend integration | Completed - working in Unity Editor |
+| 04 | Conversation accumulation and scrolling | Completed - working |
+| 05 | Base Prompt Engineering Version 1 | Completed - initial validation successful |
+
+## Next Planned Development
+
+The next technical priority is conversational context.
+
+The current interface can display previous learner-companion turns, but those visible turns are not yet equivalent to conversation context available to the LLM.
+
+Future iterations are planned to address:
+
+1. conversational context,
+2. New Chat functionality,
+3. persistent conversation storage,
+4. multiple chats per user or participant,
+5. visible chat-history navigation,
+6. Supportive, Directive, and Socratic interaction styles,
+7. direct Quest-to-backend connectivity, and
+8. later voice and avatar-response integration.
