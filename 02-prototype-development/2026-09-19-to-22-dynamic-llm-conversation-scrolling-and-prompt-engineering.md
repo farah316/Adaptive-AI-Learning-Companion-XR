@@ -742,7 +742,7 @@ The project is not intended to compare programming languages. This architecture 
 
 # 24. Current Working State
 
-At the end of the 22 September 2026 development session, the following functionality was working:
+At the end of this development period, the following functionality was working:
 
 - the XR learning environment,
 - the AI companion/avatar in the environment,
@@ -891,5 +891,29 @@ The planned development sequence after this milestone is:
 The immediate next technical priority is **conversational context**.
 
 This will move the prototype from simply displaying previous turns toward allowing the AI Learning Companion to understand and respond using the earlier dialogue within the same conversation.
+
+---
+
+# 28. Development Summary
+
+From 19 September to 22 September 2026, the prototype progressed from an initial LLM integration toward a functional text-based AI Learning Companion.
+
+The learner can now enter a real question through the conversation interface, send the question dynamically from Unity to a Node.js backend, receive an LLM-generated response, and view the response inside the XR Conversation Panel.
+
+The text-input workflow was also verified with the Meta Quest system keyboard.
+
+The conversation interface was extended so that multiple learner-companion turns remain visible during the current session. A Scroll View was then introduced to keep longer accumulated conversations readable while preserving access to the Question Input and Send button.
+
+After the basic conversational pipeline was stable, prompt engineering was introduced.
+
+A separate `basePrompt.js` configuration was created in the backend and connected to the LLM request. This introduced common AI Learning Companion behaviour without yet implementing the planned Supportive, Directive, or Socratic interaction styles.
+
+Base Prompt Version 1 was tested using questions about machine learning, photosynthesis, and climate change. The initial tests showed that the companion could provide concise educational responses across different topics while still providing sufficient information for a more complex question.
+
+The response-length guideline is currently treated as a researcher/UX design choice and not as a literature-derived pedagogical requirement.
+
+At the end of this development period, the prototype supports dynamic LLM interaction, Quest text input, visible in-session conversation accumulation, scrolling, and initial base prompt control.
+
+The next development stage will focus on actual conversational context, followed by persistent multi-chat and multi-user conversation history.
 
 ---
