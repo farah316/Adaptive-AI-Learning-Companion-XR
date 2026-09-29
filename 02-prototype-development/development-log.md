@@ -268,3 +268,63 @@ After this, planned development includes:
 - direct Quest-to-backend testing,
 - voice interaction, and
 - later avatar speech and conversational behaviour.
+---
+
+## 26 September 2026 - Conversational Context V1
+
+### Objective
+
+The objective of this development session was to extend the AI Learning Companion from isolated question-response interaction to basic multi-turn dialogue.
+
+The main goal was to allow the LLM to use previous learner-companion turns when interpreting and responding to follow-up questions within the same active conversation session.
+### Development Progress
+
+The following functionality was implemented and tested:
+
+- Added structured conversational context to the Unity application.
+- Introduced `contextMessages` to store learner and companion turns separately from the visible conversation history.
+- Updated the Unity request structure to send multiple conversation messages to the backend.
+- Updated the Node.js backend to receive and validate the conversation-message list.
+- Provided previous learner-companion turns to the LLM together with the existing base prompt.
+- Added each successful companion response back into the conversational context for subsequent interactions.
+- Preserved the existing visible conversation accumulation and scrolling behaviour.
+- Successfully tested a context-dependent follow-up interaction.
+### Validation Test and Result
+
+Conversational context was validated using a two-turn interaction.
+
+The learner first asked:
+
+**"What is machine learning?"**
+
+After receiving an explanation, the learner asked:
+
+**"Can you explain that more simply?"**
+
+The second question did not explicitly repeat the topic. The companion correctly interpreted the reference to the previous machine-learning explanation and generated a simpler response.
+
+This confirmed that previous dialogue was being used as conversational context by the LLM rather than only being displayed in the Conversation Panel.
+
+**Result: Conversational Context V1 successfully implemented and validated.**
+### Design and Research Rationale
+
+Conversational context was introduced to support coherent multi-turn interaction between the learner and the AI Learning Companion.
+
+Literature on memory-augmented educational LLM systems indicates that previous conversational information can support contextual continuity and coherence across multiple dialogue turns.
+
+The current implementation is intentionally simplified for the scope of the XR prototype. It maintains previous learner-companion turns within the active session rather than implementing a complete long-term memory architecture.
+
+The use of `contextMessages` for this same-session context is a technical implementation decision for the prototype.
+### Current State and Next Development
+
+The prototype now supports basic same-session multi-turn conversational context in addition to the existing text-based XR interaction.
+
+The next development priority is to implement and test the three educational interaction styles:
+
+- Supportive
+- Directive
+- Socratic
+
+Further development will then consider off-topic question handling, voice interaction, basic learner guidance, and preparation for an initial formative student test.
+
+Persistent conversation storage, multiple saved chats, and cross-session learner memory remain separate future development possibilities.
