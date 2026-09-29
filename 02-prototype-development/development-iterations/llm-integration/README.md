@@ -90,23 +90,28 @@ The Supportive, Directive, and Socratic interaction styles remain separate futur
 | 03 | Dynamic LLM backend integration | Completed - working in Unity Editor |
 | 04 | Conversation accumulation and scrolling | Completed - working |
 | 05 | Base Prompt Engineering Version 1 | Completed - initial validation successful |
+| 06 | Conversational Context V1 | Completed - context-dependent follow-up validated |
 
 ## Next Planned Development
 
-The next technical priority is conversational context.
+Conversational Context V1 is now complete.
 
-The current interface can display previous learner-companion turns, but those visible turns are not yet equivalent to conversation context available to the LLM.
+The next development priority is to implement and test the three educational interaction styles:
 
-Future iterations are planned to address:
+1. Supportive
+2. Directive
+3. Socratic
 
-1. conversational context,
-2. New Chat functionality,
-3. persistent conversation storage,
-4. multiple chats per user or participant,
-5. visible chat-history navigation,
-6. Supportive, Directive, and Socratic interaction styles,
-7. direct Quest-to-backend connectivity, and
-8. later voice and avatar-response integration.
+After the interaction styles, the planned development will continue with:
+
+4. off-topic and non-learning question handling,
+5. voice / text-to-speech interaction,
+6. basic learner guidance for user testing,
+7. persistent conversation storage and chat-history features, and
+8. further avatar-response integration.
+
+The next major prototype milestone is to prepare a sufficiently stable version for an initial formative test with students.
+
 ### Iteration 06 - Conversational Context V1
 
 File: `iteration-06-conversational-context-v1.md`
