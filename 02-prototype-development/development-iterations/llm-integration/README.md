@@ -107,3 +107,16 @@ Future iterations are planned to address:
 6. Supportive, Directive, and Socratic interaction styles,
 7. direct Quest-to-backend connectivity, and
 8. later voice and avatar-response integration.
+### Iteration 06 - Conversational Context V1
+
+File: `iteration-06-conversational-context-v1.md`
+
+Same-session conversational context was added so that the AI Learning Companion can use previous learner-companion turns when responding to follow-up questions.
+
+Unity now maintains structured `user` and `assistant` messages separately from the visible conversation history and sends these messages to the backend as conversational context.
+
+The implementation was successfully validated using a context-dependent follow-up question in which the companion correctly interpreted a reference to the previous discussion.
+
+This iteration supports basic multi-turn dialogue within the active session. Persistent chat history and cross-session memory are not yet implemented.
+
+---
