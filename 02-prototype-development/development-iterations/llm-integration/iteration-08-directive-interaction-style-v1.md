@@ -2,256 +2,586 @@
 
 ## Objective
 
-The objective of this iteration was to design and behaviourally validate a Directive interaction style for the AI Learning Companion.
+The objective of this iteration was to design, implement, and behaviourally validate a Directive interaction style for the AI Learning Companion.
 
-The Directive style was intended to make the AI act as an active educational guide. Its main purpose is to provide clear structure, direction, prioritisation, and progression while helping the learner understand a topic or complete a learning task.
+The Directive style was designed to make the AI act as an active educational guide. Its main role is to provide clear direction, organise the learning process, identify important concepts or priorities, and guide the learner toward an appropriate next step.
 
-The style also needed to remain observably different from the Supportive and Socratic interaction styles.
+A second objective was to ensure that the Directive style was observably different from the Supportive and Socratic interaction styles.
 
 ---
 
 ## Literature Basis
 
-The Directive interaction style was informed primarily by two papers reviewed during the thesis.
+The Directive interaction style was informed by two papers reviewed during the thesis.
+
+The papers were not used as sources of an exact LLM system prompt. Instead, they provided pedagogical descriptions and, particularly in Paper 03, concrete examples of how directive tutor guidance can be operationalised.
 
 ### Paper 02
 
-Paper 02 describes directive guidance as an active tutoring approach in which the tutor provides the learner with a strategy for tackling a problem.
+Paper 02 describes directive guidance as an active tutoring approach in which the tutor can provide a strategy for tackling a problem.
 
-This informed the decision that the Directive AI should not only provide information, but should actively guide the learner toward an appropriate learning path.
+This informed the general decision that the Directive AI should take an active role in guiding the learner rather than only providing information.
+
+The paper was therefore used as a conceptual basis for active and structured educational guidance.
 
 ### Paper 03
 
-Paper 03 describes directive tutors as actively guiding learning in a predetermined direction, intervening when important content is missed, supporting step-by-step progression, and directing attention toward important conceptual relationships.
+Paper 03 investigated directive tutor guidance in problem-based learning of statistics.
 
-The paper also discusses a potential limitation of excessive directivity: too much tutor control may reduce learner autonomy and opportunities for self-regulated learning.
+In the guided condition, human tutors received additional instructions and predefined guiding questions. The questions were organised in a prescribed order and were oriented toward important topics and relationships between concepts.
 
-This informed the decision to make the Directive style structured and active without automatically completing the entire learning task for the learner.
+The tutors used these questions to guide students through the subject matter progressively.
 
----
+Tutors were also instructed to intervene particularly when:
 
-## Important Source Distinction
+- learners were in danger of moving away from the relevant topic,
+- important content was omitted,
+- or learners did not know how to proceed.
 
-No exact LLM prompt was copied from the Directive papers.
+The tutors were instructed to emphasise relationships between concepts and to keep learners actively involved in the discussion.
 
-The papers provided pedagogical descriptions and characteristics of directive tutoring rather than the exact LLM prompt used in this prototype.
-
-The Directive prompt implemented in this project was therefore designed by the researcher by translating literature-supported characteristics of directive tutoring into operational instructions for an LLM.
-
-This distinction is important:
-
-- The pedagogical principles are literature-informed.
-- The exact wording and structure of `directivePrompt.js` are researcher-designed.
-- Additional constraints related to XR readability, response length, natural conversational wording, and differentiation from the other interaction styles are implementation and design decisions made for this prototype.
+Paper 03 also discusses a possible limitation of excessive directivity: too much tutor control can reduce learner autonomy and self-regulated learning.
 
 ---
 
-## Literature-Informed Prompt Decisions
+## Did the Directive Papers Provide a Prompt?
 
-### 1. Active guidance
+This distinction is important for the implementation and for accurately reporting the literature basis.
 
-Prompt behaviour:
+### No published LLM system prompt
 
-The AI takes an active guiding role rather than responding only as a conversational information source.
+Neither Directive paper provided an LLM system prompt comparable to the prompt used in the current AI Learning Companion.
 
-Justification:
+Therefore, the `directivePrompt.js` file was not copied from either paper.
 
-Directive tutoring in the reviewed literature involves active tutor guidance and direction.
+### Paper 03 did provide actual tutor guidance
 
-Purpose in this prototype:
+Paper 03 did, however, provide explicit instructions and predefined guiding questions for human tutors.
 
-This makes the Directive style recognisable through explicit educational guidance rather than emotional support or question-driven exploration.
+Appendix B contains example questions used for a specific statistics learning problem.
 
----
+Examples of the questioning strategy included:
 
-### 2. Clear learning direction and prioritisation
+- identifying what the problem is about,
+- asking learners to reason about expected values,
+- asking why a particular result would be unlikely,
+- changing elements of an example and asking the learner what would happen,
+- asking the learner to draw a conclusion,
+- and progressively directing the learner toward relationships between statistical concepts.
 
-Prompt behaviour:
+These questions were domain-specific and designed for statistics education.
 
-The AI makes priorities and the learner's next direction clear when this supports understanding.
+For this reason, the individual questions were not copied into the XR Learning Companion.
 
-Justification:
-
-The literature describes directive tutoring as guiding the learning process toward relevant concepts and goals.
-
-Purpose in this prototype:
-
-The learner should understand what is important now and what should be addressed next.
-
----
-
-### 3. Logical and structured progression
-
-Prompt behaviour:
-
-Complex concepts and tasks are organised into manageable stages or steps when appropriate.
-
-Justification:
-
-Directive tutoring is associated with structured progression and active guidance through the learning process.
-
-Purpose in this prototype:
-
-The learner receives an understandable path through a complex task instead of an unstructured explanation.
+Instead, the underlying directive mechanism was abstracted and generalised so that it could be used across different learning domains.
 
 ---
 
-### 4. Redirection when important content is missed
+## From Literature to LLM Prompt
 
-Prompt behaviour:
+The implementation followed this transformation:
 
-If the learner omits an important concept, follows an incorrect sequence, or moves in an unproductive direction, the AI redirects the learner toward the relevant concept or step.
+Literature on directive tutoring
+→ identify pedagogical behaviours
+→ generalise behaviours beyond a specific subject
+→ translate behaviours into LLM instructions
+→ test behaviour in connected conversations
+→ refine problems observed during testing
 
-Justification:
+Therefore, there are three different types of decisions in the final Directive prompt:
 
-The reviewed directive tutoring literature describes tutor intervention when important content is missed and guidance toward relevant conceptual relationships.
+1. Literature-informed pedagogical principles
+2. Researcher-designed operationalisation of those principles
+3. XR and technical implementation decisions
 
-Purpose in this prototype:
-
-The Directive tutor should actively prevent the learner from continuing along an inappropriate learning path.
-
----
-
-### 5. Focused guiding questions
-
-Prompt behaviour:
-
-Questions may be used when they help direct attention toward an important concept or next action, but questions are not the primary interaction mechanism.
-
-Justification:
-
-Directive guidance can include questions that direct learner attention while maintaining an active tutor role.
-
-Purpose in this prototype:
-
-This preserves a distinction from the Socratic style, where questioning is the primary mechanism for developing learner reasoning.
+These categories are documented below.
 
 ---
 
-## Researcher Design and Implementation Decisions
+## Literature-Informed Pedagogical Principles
 
-The following prompt rules were not taken directly from the Directive papers. They were introduced during the design and behavioural validation of the XR prototype.
+### 1. Active educational guidance
 
-### Progressive guidance instead of complete solutions
+#### Literature basis
 
-The AI provides the amount of guidance needed for the learner's current stage rather than automatically completing an entire multi-stage task.
+Directive tutoring involves the tutor taking a more active role in guiding the learner.
 
-Reason:
+Paper 02 contributed to this general interpretation of directive guidance.
 
-An early Directive test produced an excessively long response containing a complete machine-learning implementation and code when the learner had only asked what to do next.
+Paper 03 also implemented directive guidance through tutors actively directing discussions rather than only facilitating them.
 
-The prompt was therefore refined so that the AI first provides a concise overview or current next step and allows the learner to continue the interaction.
+#### Translation into the LLM prompt
 
-This also helps avoid excessive tutor control, which is a concern discussed in the directive tutoring literature.
+The Directive AI is instructed to act as an active educational guide.
 
----
+It should make the learning direction clear when guidance is needed rather than remaining a passive information source.
 
-### Compact responses for the XR panel
+#### Why this was selected
 
-The prompt prefers approximately 3-6 short sentences or a short list of approximately 3-5 steps unless additional detail is explicitly requested.
+This behaviour represents the central role intended for the Directive interaction style.
 
-Reason:
-
-This is an XR interface design decision rather than a requirement from the literature.
-
-Long responses were difficult to read comfortably in the Conversation Panel and required excessive scrolling.
+It also helps distinguish Directive behaviour from Supportive behaviour, where emotional and encouraging support is more central.
 
 ---
 
-### No unnecessary code
+### 2. Structured and logical progression
 
-The AI does not generate long code examples unless the learner explicitly requests code or code is necessary for the current learning step.
+#### Literature basis
 
-Reason:
+Paper 03 used guiding questions in a prescribed order.
 
-During validation, the model generated a complete Python machine-learning example even though the learner had only requested guidance about what to do.
+The questions progressively guided learners through relevant subject matter and important conceptual relationships.
 
-The restriction keeps the interaction focused on guidance rather than task completion.
+#### Translation into the LLM prompt
+
+The AI is instructed to organise complex learning material into a logical progression and use ordered steps when they improve understanding.
+
+#### Why this was selected
+
+The exact statistics questions from Paper 03 cannot be applied to a general-purpose learning companion.
+
+However, the underlying mechanism of guiding a learner through an appropriate learning sequence can be generalised across learning domains.
 
 ---
 
-### Natural variation in directive language
+### 3. Clear educational direction
 
-The AI should not repeatedly begin responses with fixed phrases such as:
+#### Literature basis
+
+Paper 03 describes guiding questions that focused discussions on relevant issues and indicated the direction of reasoning.
+
+#### Translation into the LLM prompt
+
+The AI makes important priorities and the learner's next direction clear when appropriate.
+
+#### Why this was selected
+
+A learner using the Directive style should be able to understand what is currently important and how to proceed.
+
+The purpose is not simply to provide more information, but to provide direction.
+
+---
+
+### 4. Intervention when the learner goes off track
+
+#### Literature basis
+
+In Paper 03, tutors were instructed to intervene when learners were in danger of wandering away from the relevant discussion, omitted important content, or did not know how to proceed.
+
+#### Translation into the LLM prompt
+
+The AI is instructed to redirect the learner when:
+
+- an important concept is missing,
+- the learner follows an inappropriate sequence,
+- the learner appears stuck,
+- or the learner moves toward an unproductive approach.
+
+#### Why this was selected
+
+This creates an active guiding role rather than leaving the learner without direction when a problem becomes apparent.
+
+---
+
+### 5. Attention to relationships between concepts
+
+#### Literature basis
+
+Paper 03 specifically instructed tutors to emphasise relationships between concepts.
+
+For example, tutors could ask learners to consider how one statistical concept was related to another.
+
+#### Translation into the LLM prompt
+
+The AI can explicitly highlight important relationships between concepts when those relationships are necessary for understanding the topic.
+
+#### Why this was selected
+
+Learning individual facts without understanding their relationships can produce fragmented understanding.
+
+The Directive tutor therefore guides attention toward relevant conceptual connections when necessary.
+
+---
+
+### 6. Guiding questions as a tool, not the primary interaction mechanism
+
+#### Literature basis
+
+Paper 03 implemented directive guidance largely through predefined questions.
+
+The questions directed learner attention and reasoning through the subject matter.
+
+#### Translation into the LLM prompt
+
+The Directive AI may ask focused questions when a question helps:
+
+- identify the learner's current understanding,
+- redirect attention,
+- clarify what should be addressed,
+- or determine the appropriate next step.
+
+#### Why this was selected
+
+Questions can be useful for directive guidance without making the interaction Socratic.
+
+In the Directive style, a question is a tool for directing the learning process.
+
+In the Socratic style, questioning is the central mechanism through which the learner develops the reasoning.
+
+This distinction is important for maintaining observable differences between the interaction styles.
+
+---
+
+## Researcher Design Choices
+
+The following decisions were introduced by the researcher when translating the literature-informed Directive behaviour into a working LLM interaction style.
+
+They should not be presented as direct requirements from the reviewed papers.
+
+### 1. Generalising directive guidance across subjects
+
+Paper 03 used directive questions for a specific statistics course.
+
+The AI Learning Companion is intended to support learning across different domains.
+
+Therefore, the statistics-specific questions were not copied.
+
+Instead, their underlying mechanisms, such as structured progression, redirection, prioritisation, and attention to important relationships, were translated into general behavioural instructions.
+
+#### Reason
+
+Hard-coding the original statistics questions would restrict the companion to a particular learning context and would not fit the broader goal of the prototype.
+
+---
+
+### 2. Progressive guidance rather than automatically giving a complete solution
+
+The AI should provide enough guidance for the learner's current stage rather than automatically completing every remaining stage of a task.
+
+#### Reason
+
+During early behavioural testing, the Directive AI sometimes provided an entire implementation when the learner had only asked what to do next.
+
+This produced unnecessarily long responses and reduced the opportunity for continued learner interaction.
+
+Progressive guidance was therefore introduced so that the learner can proceed through the task over multiple conversational turns.
+
+This design also considers the concern in the directive tutoring literature that excessive tutor control may reduce learner autonomy.
+
+---
+
+### 3. Maintaining differentiation from Socratic behaviour
+
+The Directive tutor is allowed to explain, recommend a learning direction, and explicitly identify appropriate next actions.
+
+It does not need to make the learner discover every important concept through a sequence of questions.
+
+#### Reason
+
+Without this boundary, Directive and Socratic interactions could become behaviourally too similar because both styles may use questions.
+
+The intended distinction is:
+
+Directive:
+AI actively structures and guides the learning process.
+
+Socratic:
+AI primarily develops the learner's reasoning through successive questions.
+
+---
+
+### 4. Maintaining differentiation from Supportive behaviour
+
+Encouragement, reassurance, and emotional acknowledgement may appear naturally when appropriate, but they are not the defining mechanism of the Directive style.
+
+#### Reason
+
+The Supportive interaction style already has emotional and encouraging educational support as its primary behavioural characteristic.
+
+The Directive style therefore prioritises educational direction and structure.
+
+---
+
+### 5. Natural conversational variation
+
+The AI should not repeatedly use fixed directive expressions such as:
 
 - "Start with..."
 - "Focus on..."
 - "Next..."
 - "Follow these steps..."
 
-Reason:
+The direction should remain clear while the wording varies naturally.
 
-Multi-turn testing showed that repeated directive openings made the interaction sound robotic and template-based.
+#### Reason
 
-The prompt was refined so that the educational direction remains clear while the wording varies naturally according to the conversation.
+Connected multi-turn testing showed that repeatedly using the same directive expressions made the interaction sound robotic and template-based.
+
+This rule was added after behavioural testing and is therefore a researcher design refinement rather than a literature-derived requirement.
 
 ---
 
-### Plain-text formatting
+## XR and Technical Implementation Decisions
 
-Markdown headings, decorative formatting, and unnecessary quotation marks are avoided.
+The following rules were introduced primarily because of the implementation context of the prototype.
 
-Reason:
+### Concise responses
 
-The current XR Conversation Panel displays plain text and does not render Markdown formatting appropriately.
+The Directive AI should avoid unnecessarily long responses and should use a manageable number of steps when structured guidance is appropriate.
 
-This is an interface-specific implementation decision.
+#### Reason
+
+The response is displayed inside an XR Conversation Panel.
+
+Very long responses require excessive scrolling and reduce readability in the current interface.
+
+This is an XR interface design decision rather than a requirement taken from the Directive literature.
+
+---
+
+### Avoid unnecessary complete code
+
+Long code examples should not automatically be generated unless the learner requests code or code is necessary for the current learning step.
+
+#### Reason
+
+During early testing, the model generated a complete implementation when the learner only needed guidance about what to do next.
+
+The restriction helps preserve progressive interaction and keeps responses manageable inside the XR interface.
+
+---
+
+### Plain-text output
+
+The prompt discourages Markdown formatting and unnecessary quotation marks.
+
+#### Reason
+
+The current Unity TextMeshPro conversation interface displays the generated text directly and does not provide full Markdown rendering.
+
+This is a technical implementation constraint rather than a pedagogical principle.
+
+---
+
+## Prompt Development and Refinement
+
+The Directive prompt was not produced as a single final version.
+
+It evolved through behavioural testing.
+
+### Initial Directive version
+
+The first version attempted to introduce active and structured guidance.
+
+### Problem 1: Too similar to Supportive behaviour
+
+Some early responses remained general and friendly without demonstrating sufficiently strong educational direction.
+
+#### Refinement
+
+The prompt was strengthened around:
+
+- active guidance,
+- priorities,
+- logical progression,
+- redirection,
+- and clear next actions.
+
+---
+
+### Problem 2: Excessive detail and complete implementation
+
+After strengthening the Directive behaviour, some responses became too comprehensive.
+
+In one test, the AI provided a complete machine-learning implementation and code when the learner had only asked what to do next.
+
+#### Refinement
+
+The following were introduced:
+
+- progressive guidance,
+- concise responses,
+- limited numbers of steps when appropriate,
+- and avoidance of unnecessary complete code.
+
+---
+
+### Problem 3: Repetitive directive wording
+
+During connected multi-turn testing, responses repeatedly used expressions such as:
+
+- "Start with..."
+- "Focus next on..."
+- "Focus on..."
+
+Although the responses were directive, the interaction became repetitive and artificial.
+
+#### Refinement
+
+The prompt was changed so that the AI preserves clear educational direction while varying its language naturally.
+
+A fixed response template was explicitly discouraged.
 
 ---
 
 ## Behavioural Validation
 
-Directive V1 was tested through a connected multi-turn learning conversation.
+Directive V1 was validated through a connected multi-turn machine-learning learning scenario.
 
-The tests examined:
+### D1: Beginning a learning task
 
-1. Starting a learning task and providing a structured learning path.
-2. Maintaining conversational context when the learner already knew a prerequisite.
-3. Explaining a concept while maintaining clear structure.
-4. Redirecting a learner from an overly broad or incorrect approach.
-5. Providing the appropriate next preparation steps.
-6. Correcting an incorrect evaluation assumption and directing the learner toward appropriate model evaluation.
+The learner asked how to begin learning to build a simple machine-learning model.
 
-The validation also revealed two important issues that resulted in prompt refinement:
+Expected behaviour:
 
-### Excessive implementation detail
+Provide a structured learning path and clear starting direction.
 
-An early response provided a complete machine-learning implementation and code.
+Result:
 
-Refinement:
-
-Progressive guidance, response-length constraints, and restrictions on unnecessary code were added.
-
-### Repetitive directive wording
-
-Early multi-turn responses repeatedly began with phrases such as "Start with" and "Focus next on".
-
-Refinement:
-
-Natural language variation was added while preserving the active guiding behaviour.
-
-After refinement, the Directive style demonstrated clear structure, prioritisation, active redirection, logical progression, and more natural conversational wording.
+PASS.
 
 ---
 
-## Differentiation from Other Interaction Styles
+### D2: Learner already knows a prerequisite
 
-The Directive style is intended to be identifiable through:
+The learner explained that they already knew basic Python and asked what to focus on next.
 
-- active educational guidance,
-- explicit priorities,
-- structured progression,
-- clear redirection,
-- and indication of appropriate next actions.
+Expected behaviour:
 
-It differs from the Supportive style because emotional support and encouragement are not its primary mechanism.
+Use conversation context and move the learner forward rather than repeating already completed prerequisites.
 
-It differs from the Socratic style because learner reasoning through successive reflective questions is not its primary mechanism.
+Result:
+
+The test contributed to refinement of repetitive directive language.
+
+---
+
+### D3: Conceptual confusion
+
+The learner understood how to load and inspect a dataset but remained confused about features and labels.
+
+Expected behaviour:
+
+Clearly explain the distinction while maintaining structured guidance.
+
+Result:
+
+PASS after refinement.
+
+---
+
+### D4: Incorrect assumption about feature selection
+
+The learner suggested that using every available column as a feature might always be better.
+
+Expected behaviour:
+
+Correct the assumption and direct attention toward appropriate feature-selection considerations.
+
+Result:
+
+PASS.
+
+---
+
+### D5: Asking what to do before model training
+
+The learner had selected features and a label and asked what should happen before training.
+
+Expected behaviour:
+
+Provide the relevant preparation path and appropriate next actions.
+
+Result:
+
+PASS.
+
+---
+
+### D6: Misinterpreting high training accuracy
+
+The learner suggested that very high training accuracy might be sufficient evidence that the model is good.
+
+Expected behaviour:
+
+Clearly correct the misconception and redirect the learner toward evaluation using unseen data and appropriate metrics.
+
+Result:
+
+PASS.
+
+---
+
+## Final Behavioural Model
+
+The validated Directive V1 can be summarised as:
+
+Learner message
+→ identify current learning position
+→ determine relevant priority or problem
+→ provide clear structure or direction
+→ redirect or explain when necessary
+→ identify an appropriate next action
+→ continue progressively across turns
+
+The AI therefore acts as an active guide rather than simply providing information or asking reflective questions.
+
+---
+
+## Source-to-Prompt Traceability Summary
+
+### Directly informed by the literature
+
+- Active tutor guidance
+- Structured learning direction
+- Logical or ordered progression
+- Intervention when important content is omitted
+- Intervention when the learner goes off track
+- Guidance when the learner does not know how to proceed
+- Attention to relationships between important concepts
+- Use of focused questions as a directive tool
+
+### Adapted rather than copied
+
+- Paper 03's statistics-specific ordered guiding questions were generalised into domain-independent LLM behaviour.
+- Human tutor intervention rules were translated into conversational AI instructions.
+- The concept of prescribed learning direction was adapted into flexible, context-dependent guidance suitable for an LLM.
+
+### Researcher-designed
+
+- Progressive rather than complete guidance
+- Explicit behavioural boundaries from Supportive and Socratic styles
+- Natural variation instead of repetitive directive phrases
+- General-domain operation rather than statistics-specific tutoring
+
+### XR / technical design choices
+
+- Concise response length
+- Limited use of long step sequences
+- Avoiding unnecessary complete code
+- Plain-text output
+- Avoiding Markdown and unnecessary quotation marks
+
+---
+
+## Important Interpretation
+
+The final `directivePrompt.js` should not be described as a prompt taken from the literature.
+
+A more accurate description is:
+
+> The Directive prompt is a researcher-designed LLM prompt that operationalises literature-informed principles of directive tutoring. Paper 03 additionally provided concrete human-tutor instructions and ordered guiding questions, whose underlying mechanisms were generalised for the domain-independent XR learning companion.
+
+This distinction maintains traceability between the literature and the implemented design without claiming that the reviewed papers provided the final LLM prompt.
 
 ---
 
 ## Current Status
 
-Directive Interaction Style V1: Completed and behaviourally validated.
+Directive Interaction Style V1:
 
-The prompt is currently frozen as the first validated Directive version. Future changes should be treated as a new refinement or version rather than silently modifying V1.
+**Completed and behaviourally validated.**
+
+The current prompt is frozen as the first validated Directive version.
+
+Any substantial future modification should be documented as a new refinement or version rather than silently modifying V1.
