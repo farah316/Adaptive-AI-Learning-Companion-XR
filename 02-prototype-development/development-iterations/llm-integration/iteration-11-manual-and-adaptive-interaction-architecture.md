@@ -148,3 +148,16 @@ The Adaptive Decision Layer will need to define:
 - how the selected style is communicated back to the XR interface for transparency and later analysis.
 
 These decisions will be implemented and documented in a later development iteration rather than being treated as completed functionality in the current architecture.
+## Related Code Snapshots
+
+The implementation associated with the currently functional Manual Mode is preserved in the following code snapshots:
+
+- `code-snapshots/unity-csharp/code-06-manual-mode-and-style-selection.cs`
+  - Unity-side interaction mode and manual style selection.
+  - Sends `interactionMode` and `selectedStyle` to the backend.
+
+- `code-snapshots/backend-javascript/code-07-manual-style-selection.js`
+  - Backend-side Manual Mode style selection.
+  - Dynamically selects the Supportive, Directive, or Socratic prompt according to the style received from Unity.
+
+The Adaptive Decision Layer is not included in these snapshots because it has not yet been implemented.
