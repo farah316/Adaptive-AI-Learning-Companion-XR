@@ -246,3 +246,12 @@ Participant
 → Interaction style
 
 This implementation provides the storage foundation required for later interaction analysis while keeping persistent research data separate from the live conversational context used by the LLM.
+## Related Code Snapshots
+
+The implementation associated with this iteration is preserved in the following backend code snapshots:
+
+- `code-snapshots/backend-javascript/code-05-sqlite-database-initialization.js`
+  - SQLite database initialization, table structure, and foreign-key relationships.
+
+- `code-snapshots/backend-javascript/code-06-persistent-conversation-storage.js`
+  - Backend logic for storing participant, chat, learner-message, and AI-response records.
