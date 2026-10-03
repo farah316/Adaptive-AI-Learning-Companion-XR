@@ -457,4 +457,136 @@ When the learner is attempting to formulate, test, or develop their own understa
 The next refinement should therefore make the distinction between **direct information seeking** and **emerging learner reasoning** more explicit without making every ordinary question Socratic.
 
 This observation is based on prototype testing and researcher analysis rather than being presented as a direct requirement from the reviewed literature.
+## 10. Adaptive Refinement 2 – Recognizing Emerging Learner Understanding
+
+### Reason for the Refinement
+
+Refinement 1 prevented the previous emotional cue from unnecessarily keeping the interaction in Supportive mode. However, the retest revealed a second limitation.
+
+The learner message:
+
+> "So does the computer learn by looking at examples?"
+
+was classified as:
+
+`Active style: directive`
+
+The learner was not simply requesting new information. The message represented an attempt to check and develop an understanding based on the previous explanation.
+
+Within the intended interaction design, this type of emerging understanding should provide an opportunity for Socratic interaction.
+
+Therefore, a second refinement was required to make the distinction between direct information seeking and emerging learner reasoning more explicit.
+
+### Refinement Made
+
+The `SOCRATIC` selection criteria in `adaptiveStyleSelector.js` were refined.
+
+The selector was instructed to select Socratic when the learner is actively forming, testing, or developing their own understanding.
+
+Additional examples of this type of learner interaction were added:
+
+- "So does that mean...?"
+- "Is it like...?"
+- "So it learns from examples?"
+- "I think it works like this..."
+
+A further distinction was added between ordinary information seeking and emerging understanding:
+
+- If the learner mainly asks for new information, a definition, an explanation, instructions, or a direct answer, Directive should be selected.
+- If the learner expresses or tests their own developing interpretation of information already discussed, Socratic should be selected.
+- A message should not be classified as Socratic merely because it is written as a question.
+
+These examples are classification examples for the Adaptive Decision Layer. They are not hard-coded learner tasks or hard-coded system responses.
+
+### Rationale
+
+The purpose of this refinement was to allow the adaptive system to recognize simple and natural expressions of partial understanding.
+
+A learner does not need to use sophisticated reflective language to demonstrate emerging reasoning. Short questions such as "So does that mean...?" can indicate that the learner is attempting to connect new information with their developing understanding.
+
+At the same time, the refinement preserves the distinction between a learner requesting information and a learner actively testing an interpretation.
+
+This was a researcher-designed refinement based on the observed prototype behaviour.
+
+### Retest After Refinement 2
+
+The same three-turn scenario was tested again in Adaptive Mode.
+
+#### Retest 1
+
+Learner:
+
+> "What is machine learning?"
+
+Expected: **Directive**
+
+Observed:
+
+`Active style: directive`
+
+Result: **Passed**
+
+The learner requested new information and a direct explanation, which matched the Directive selection criteria.
+
+#### Retest 2
+
+Learner:
+
+> "I'm really confused and frustrated. I don't think I can understand machine learning."
+
+Expected: **Supportive**
+
+Observed:
+
+`Active style: supportive`
+
+Result: **Passed**
+
+The learner explicitly expressed confusion and frustration, which matched the Supportive selection criteria.
+
+#### Retest 3
+
+Learner:
+
+> "So does the computer learn by looking at examples?"
+
+Expected: **Socratic**
+
+Observed:
+
+`Active style: socratic`
+
+Result: **Passed**
+
+The selector recognized the message as an attempt to test an emerging understanding rather than only as a request for direct information.
+
+### Comparison Across Adaptive Iterations
+
+The same learner dialogue produced the following style-selection sequences:
+
+**Initial Adaptive V1**
+
+`Directive → Supportive → Supportive`
+
+The previous emotional cue continued to influence the third turn.
+
+**After Refinement 1**
+
+`Directive → Supportive → Directive`
+
+The Supportive carry-over did not persist in this retest, but the learner's emerging understanding was still interpreted as direct information seeking.
+
+**After Refinement 2**
+
+`Directive → Supportive → Socratic`
+
+All three turns matched the intended style-selection behaviour for this test scenario.
+
+### Outcome
+
+Refinement 2 addressed the specific classification problem identified in Prototype Observation 2 for the tested dialogue.
+
+The result demonstrates that the Adaptive Decision Layer can change interaction style across consecutive turns according to different learner cues within the same session.
+
+However, this test does not establish that the selector will classify every possible learner message correctly. Additional validation with varied and ambiguous learner messages is still required before the adaptive selection behaviour can be considered sufficiently tested.
 
