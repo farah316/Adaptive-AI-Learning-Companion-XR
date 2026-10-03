@@ -320,3 +320,141 @@ The next refinement should preserve the usefulness of recent conversational cont
 > The latest learner message is the primary evidence for style selection. Previous emotional or difficulty cues should not by themselves cause the same style to continue when those cues are no longer present in the learner's current message.
 
 This observation and the resulting refinement are based on prototype testing and researcher analysis. They are not presented as a direct requirement from the reviewed literature.
+## 8. Adaptive Refinement 1 – Prioritizing the Current Learner Message
+
+### Reason for the Refinement
+
+Prototype Observation 1 showed that a previous emotional cue could continue to influence the next adaptive decision even when the learner's current message no longer expressed that emotional need.
+
+The initial test produced:
+
+`Directive → Supportive → Supportive`
+
+The third learner message was:
+
+> "So does the computer learn by looking at examples?"
+
+Although this message did not contain the frustration expressed in the previous turn, the selector continued to choose Supportive.
+
+### Refinement Made
+
+The `CONTEXT RULES` in `adaptiveStyleSelector.js` were refined.
+
+The original instructions already stated that the latest learner message should receive primary importance. However, this was not sufficiently explicit about how previous cues should be treated.
+
+The refined instructions made the following behaviour explicit:
+
+- The latest learner message must be treated as the primary evidence for every style-selection decision.
+- The selector should first determine the learner's current interaction need from the latest message itself.
+- Earlier messages should only be used when necessary to understand the meaning or reference of the latest message.
+- Previous emotional or difficulty cues must not by themselves cause Supportive to continue when those cues are no longer expressed or clearly relevant.
+- A previous interaction style must not continue simply because it was selected in the preceding turn.
+- If the latest learner message presents a new interaction need, the selector should select the style that best matches that new need.
+
+No changes were made to the Supportive, Directive, or Socratic response prompts during this refinement. The change was limited to the adaptive style-selection instructions.
+
+### Rationale
+
+The purpose of this refinement was not to remove conversation context.
+
+Recent context remains useful for understanding ambiguous follow-up messages. However, Adaptive Mode is intended to respond to the learner's current interaction need. Therefore, previous learner states should provide context without unnecessarily determining later style selections.
+
+This was a researcher-designed refinement based on observed prototype behaviour.
+
+### Retest After Refinement
+
+A fresh participant session was started and the same sequence was tested again.
+
+#### Retest 1
+
+Learner:
+
+> "What is machine learning?"
+
+Expected: **Directive**
+
+Observed:
+
+`Active style: directive`
+
+Result: **Passed**
+
+This test also demonstrated that the first adaptive decision could be made with no previous conversation history.
+
+#### Retest 2
+
+Learner:
+
+> "I'm really confused and frustrated. I don't think I can understand machine learning."
+
+Expected: **Supportive**
+
+Observed:
+
+`Active style: supportive`
+
+Result: **Passed**
+
+#### Retest 3
+
+Learner:
+
+> "So does the computer learn by looking at examples?"
+
+Expected: **Socratic**
+
+Observed:
+
+`Active style: directive`
+
+Result: **Did not match the expected Socratic behaviour**
+
+### Outcome of Refinement 1
+
+The result changed from:
+
+`Directive → Supportive → Supportive`
+
+to:
+
+`Directive → Supportive → Directive`
+
+This indicates that the previous emotional cue no longer caused Supportive to persist into the third turn.
+
+Therefore, Refinement 1 addressed the previously observed Supportive carry-over problem.
+
+However, the third test exposed a separate limitation: the selector interpreted the learner's simple understanding-check question as a request for direct information rather than as an opportunity to develop emerging understanding through Socratic questioning.
+
+This led to a second prototype observation requiring further refinement.
+
+## 9. Prototype Observation 2 – Natural Emerging Understanding Was Classified as Directive
+
+The learner message:
+
+> "So does the computer learn by looking at examples?"
+
+was intentionally phrased as a simple and natural learner question.
+
+The learner was not expected to produce a highly developed reflection or sophisticated conceptual explanation. Instead, the message represented an early attempt to connect the previous explanation with a basic understanding of the concept.
+
+The Adaptive Decision Layer selected:
+
+`Active style: directive`
+
+The result suggests that the initial Socratic selection criteria were too narrow for this type of natural learner interaction.
+
+The selector could interpret a question such as "So does...?" primarily as a request for confirmation or information and therefore classify it as Directive. However, within the intended interaction design, simple expressions such as:
+
+- "So does that mean...?"
+- "Is it like...?"
+- "So it learns from examples?"
+- "I think it works like this..."
+
+can also represent emerging learner understanding.
+
+When the learner is attempting to formulate, test, or develop their own understanding, the Socratic style may be appropriate because it can respond with a focused question that encourages the learner to continue reasoning.
+
+The next refinement should therefore make the distinction between **direct information seeking** and **emerging learner reasoning** more explicit without making every ordinary question Socratic.
+
+This observation is based on prototype testing and researcher analysis rather than being presented as a direct requirement from the reviewed literature.
+
