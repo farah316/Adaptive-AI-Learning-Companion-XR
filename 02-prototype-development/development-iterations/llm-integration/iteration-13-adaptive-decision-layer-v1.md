@@ -1139,4 +1139,14 @@ The latest learner message remained the primary evidence for the style-selection
 The successful boundary tests also showed that the selector could leave Socratic interaction when the learner's current need changed to either direct explanation or emotional support.
 
 The Socratic follow-up interpretation rule is a researcher design refinement derived from prototype testing. The current validation provides evidence for the tested interaction patterns but does not establish correct classification for every possible learner utterance.
+### Implementation Snapshot Note
 
+The initial Supportive prompt was preserved as `prompt-02-supportive-prompt-v1.js`.
+
+During prototype testing, the Supportive prompt was refined iteratively in the working backend. The individual intermediate prompt states were not preserved as separate code snapshots at the time of each modification. Therefore, reconstructed intermediate files were not created retrospectively.
+
+The resulting refined implementation was preserved as:
+
+`prompt-05-supportive-prompt-refined.js`
+
+The observation, rationale, changes, and retest results from the intermediate refinement process are documented in this development iteration.
