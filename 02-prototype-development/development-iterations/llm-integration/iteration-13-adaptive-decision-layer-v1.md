@@ -589,4 +589,557 @@ Refinement 2 addressed the specific classification problem identified in Prototy
 The result demonstrates that the Adaptive Decision Layer can change interaction style across consecutive turns according to different learner cues within the same session.
 
 However, this test does not establish that the selector will classify every possible learner message correctly. Additional validation with varied and ambiguous learner messages is still required before the adaptive selection behaviour can be considered sufficiently tested.
+## 8. Refinement 1 – Reducing Previous-Cue Carry-Over
+
+### Reason for the Refinement
+
+The initial adaptive test revealed that a previous emotional cue could influence the style selection even after the learner's current need had changed.
+
+The initial test sequence was:
+
+1. "What is machine learning?" → Directive
+2. "I'm really confused and frustrated. I don't think I can understand machine learning." → Supportive
+3. "So does the computer learn by looking at examples?" → Supportive
+
+The third learner message no longer expressed frustration. Instead, it showed emerging understanding of the concept. Under the intended adaptive design, this was considered an opportunity for Socratic interaction.
+
+However, the selector remained Supportive. This suggested that the previous frustration cue was influencing the new decision too strongly.
+
+### Refinement
+
+The context-selection rules in `adaptiveStyleSelector.js` were refined so that the latest learner message became the primary evidence for every style-selection decision.
+
+The refined rules explicitly stated that:
+
+- the latest learner message should be evaluated first;
+- earlier messages should only be used when necessary to interpret the current message;
+- previous emotional or difficulty cues should not automatically cause Supportive interaction to continue;
+- a previous interaction style should not continue simply because it was selected earlier;
+- if the latest message shows a new interaction need, the selector should choose the style that best matches that new need.
+
+No changes were made to the Supportive, Directive, or Socratic response prompts during this refinement. The change was limited to the adaptive style-selection context rules.
+
+### Retest
+
+The same interaction pattern was tested again using a fresh participant/session.
+
+Results:
+
+1. "What is machine learning?" → Directive ✓
+2. "I'm really confused and frustrated. I don't think I can understand machine learning." → Supportive ✓
+3. "So does the computer learn by looking at examples?" → Directive ✗ (Expected: Socratic)
+
+Before Refinement 1:
+
+**Directive → Supportive → Supportive**
+
+After Refinement 1:
+
+**Directive → Supportive → Directive**
+
+### Interpretation
+
+In this retest, the previous emotional cue no longer caused the selector to remain in Supportive mode. Therefore, the refinement appeared to address the specific previous-cue carry-over problem observed in the initial prototype test.
+
+However, the third turn was still not classified as Socratic. Instead, it was classified as Directive.
+
+This indicated a separate limitation: the selector was no longer carrying the previous Supportive state forward, but it was not yet recognising simple expressions of emerging understanding as opportunities for Socratic interaction.
+
+This result therefore motivated a second refinement focused specifically on Socratic classification.
+## 9. Prototype Observation 2 and Refinement 2 – Recognising Simple Emerging Understanding
+
+### Observation
+
+After Refinement 1, the previous Supportive cue no longer persisted into the next turn. However, a new classification limitation became visible.
+
+The learner message:
+
+> "So does the computer learn by looking at examples?"
+
+was classified as:
+
+**Directive**
+
+The expected style under the intended adaptive design was:
+
+**Socratic**
+
+The learner was not asking for a new definition, procedure, or step-by-step explanation. Instead, the learner was checking an emerging understanding of the concept in simple and natural language.
+
+This type of learner utterance is important because learners may express partial understanding through short confirmation statements or questions rather than through explicit reasoning language.
+
+Examples include:
+
+- "So does that mean...?"
+- "Is it like...?"
+- "So it learns from examples?"
+- "I think it works like this..."
+
+### Interpretation
+
+The initial Socratic selection rules included cues such as reasoning, reflection, inference, hypothesis, comparison, and partial understanding.
+
+However, the prototype test indicated that these rules were too narrow for some natural learner expressions. A simple confirmation question could still be interpreted as a request for direct information and therefore classified as Directive.
+
+This was treated as a prototype observation rather than a literature-derived requirement.
+
+### Refinement 2
+
+The Socratic classification guidance in `adaptiveStyleSelector.js` was refined to explicitly recognise simple expressions of emerging or partial understanding.
+
+The refinement clarified that Socratic interaction can be appropriate when the learner:
+
+- proposes their own interpretation of a concept;
+- checks whether their understanding is correct;
+- reformulates an explanation in their own words;
+- makes a simple prediction or inference;
+- shows partial understanding that can be developed through a focused question.
+
+The purpose of this refinement was not to classify every confirmation question as Socratic. Direct factual questions and requests for explanations should still be classified as Directive.
+
+Instead, the refinement distinguished between:
+
+**Requesting information → Directive**
+
+and
+
+**Expressing or checking an emerging understanding → Socratic**
+
+### Rationale
+
+This refinement was introduced to make the adaptive selector respond to realistic learner language rather than requiring learners to express sophisticated reasoning explicitly.
+
+The change was a researcher design refinement based on prototype testing and observed system behaviour.
+## 10. Refinement 2 Validation – Successful Recognition of Emerging Understanding
+
+### Validation Test
+
+After refining the Socratic classification guidance, the adaptive selector was tested again using natural learner dialogue.
+
+The learner had previously received a Directive explanation about `for` and `while` loops and then stated:
+
+> "I think a for loop is better when I already know how many times something should repeat. Am I thinking about it correctly?"
+
+The learner was not requesting a new definition or a step-by-step explanation. Instead, the learner was expressing their own interpretation and checking whether that understanding was correct.
+
+### Result
+
+The adaptive selector classified the turn as:
+
+**Socratic ✓**
+
+The AI responded:
+
+> "Yes, that's a useful rule of thumb. What kind of situation can you think of where you would not know in advance how many repetitions are needed?"
+
+This response acknowledged the learner's current understanding without repeating the complete explanation. It then used a focused question to encourage the learner to reason about when a different type of loop might be appropriate.
+
+### Turn-by-Turn Adaptive Behaviour
+
+The same conversation also demonstrated changes in interaction style according to the learner's current need:
+
+1. Learner expressed confusion and low confidence about loops → **Supportive**
+2. Learner explicitly requested a step-by-step explanation → **Directive**
+3. Learner requested a direct comparison between `for` and `while` loops → **Directive**
+4. Learner expressed and checked their own emerging understanding → **Socratic**
+
+Observed sequence:
+
+**Supportive → Directive → Directive → Socratic**
+
+### Interpretation
+
+This test provided evidence that the refined selector could recognise a natural expression of emerging understanding and select Socratic interaction accordingly.
+
+It also demonstrated that the adaptive system did not simply retain the previously selected interaction style. Within the same session, the selected style changed according to changes in the learner's current interaction need.
+
+This validation supports the intended turn-by-turn adaptive behaviour of the prototype for this tested dialogue. It does not establish that all possible learner expressions will be classified correctly, so additional testing and refinement remain necessary.
+## 11. Prototype Observation 3 – Socratic Follow-Up Misclassified as Supportive
+
+### Observation
+
+After the successful Socratic classification in the previous test, the AI asked the learner:
+
+> "What kind of situation can you think of where you would not know in advance how many repetitions are needed?"
+
+The learner then replied:
+
+> "I'm not sure. I can't think of an example."
+
+The adaptive selector classified this new turn as:
+
+**Supportive**
+
+However, under the intended interaction design, the expected style was:
+
+**Socratic**
+
+### Why This Was Considered a Misclassification
+
+When considered in isolation, phrases such as "I'm not sure" can indicate uncertainty or difficulty and may reasonably suggest Supportive interaction.
+
+However, in this case, the message was a direct response to a Socratic question. The learner was not expressing emotional distress, frustration, anxiety, or low confidence. Instead, the learner was unable to answer the reasoning question that had just been presented.
+
+According to the intended Socratic interaction design, this situation should continue through the Socratic scaffolding process:
+
+**Question → learner is stuck → small hint or scaffold → another focused question**
+
+Instead, the selector interpreted the learner's uncertainty primarily as a difficulty cue and switched from Socratic to Supportive.
+
+### Observed Consequence
+
+After Supportive was selected, the AI provided a password example and a code example explaining the use of a `while` loop.
+
+Although the response was educationally relevant, it moved away from the intended Socratic process by providing most of the explanation rather than first offering a small scaffold and returning the reasoning task to the learner.
+
+The observed sequence became:
+
+**Socratic → learner unable to answer → Supportive**
+
+rather than the intended:
+
+**Socratic → learner unable to answer → Socratic scaffold**
+
+### Interpretation
+
+This observation revealed an important contextual limitation in the adaptive selector.
+
+The latest learner message should remain the primary evidence for style selection. However, short responses such as:
+
+- "I'm not sure."
+- "I don't know."
+- "I can't think of an example."
+- "Maybe, but I'm not sure."
+
+can be difficult to interpret correctly without considering the immediately preceding interaction.
+
+If such a response directly follows a Socratic reasoning question and does not contain clear emotional distress, it may represent difficulty answering the question rather than a need to switch to Supportive interaction.
+
+Therefore, the next refinement should improve the selector's ability to distinguish between:
+
+**Emotional or confidence-related difficulty → Supportive**
+
+and
+
+**Difficulty answering an active Socratic reasoning question → Socratic scaffold**
+
+This observation was derived from prototype testing and represents a researcher design refinement opportunity rather than a literature-derived classification rule.
+## 12. Prototype Observation 4 – Supportive Style Selected Correctly but Response Was Too Technical
+
+### Test Context
+
+During adaptive validation, the learner entered:
+
+> "I'm confused about recursion. It feels too difficult for me."
+
+The adaptive selector correctly classified the learner's current need as:
+
+**Supportive ✓**
+
+This indicated that the adaptive decision layer successfully recognised the learner's explicit confusion and difficulty.
+
+### Observed Response Behaviour
+
+Although the correct interaction style was selected, the generated Supportive response was more technically detailed than intended.
+
+The response moved quickly from acknowledging the learner's difficulty into a relatively complete explanation of recursion, including concepts such as:
+
+- the base case;
+- the recursive case;
+- multiple technical details;
+- and a code example.
+
+### Why This Was Considered a Problem
+
+The intended Supportive interaction is not only defined by a friendly tone. When a learner explicitly indicates that a topic feels difficult or overwhelming, the interaction should also avoid increasing the learner's immediate information load.
+
+For this type of learner message, the intended response progression was:
+
+**Acknowledge difficulty → provide natural reassurance → offer one manageable learning step → continue gradually**
+
+The observed response instead followed a pattern closer to:
+
+**Acknowledge difficulty → provide a substantial technical explanation**
+
+The educational information itself was relevant, but the amount and timing of the information did not sufficiently reflect the learner's expressed difficulty.
+
+### Interpretation
+
+This test showed that correct adaptive style selection does not automatically guarantee that the generated response will strongly follow the intended behaviour of that style.
+
+The adaptive selector and the interaction-style prompt therefore need to be evaluated separately:
+
+- **Style-selection result:** PASS
+- **Supportive response-style adherence:** PARTIAL
+
+This distinction became important for subsequent prototype refinement because the observed issue was not primarily a classification problem. The selector had already chosen Supportive correctly.
+
+Instead, the Supportive response prompt required refinement so that explicit learner difficulty would lead to more gradual and manageable educational support.
+
+This observation was derived from prototype testing and was treated as a prompt-design refinement opportunity.
+## 13. Supportive Prompt Refinement and Validation
+
+Following Prototype Observation 4, the Supportive interaction prompt was refined iteratively. The purpose was not to make every Supportive response short. The purpose was to provide more gradual support when the learner explicitly expressed confusion, frustration, discouragement, low confidence, or feeling overwhelmed.
+
+### Refinement 1 – Limiting Immediate Technical Detail
+
+The first refinement instructed the Supportive style to prioritise reassurance and one small, manageable explanation or next step when the learner explicitly indicated that the topic felt difficult.
+
+It also discouraged immediately providing:
+
+- a long technical explanation;
+- several concepts at once;
+- or a detailed code example.
+
+The same learner message was then tested again:
+
+> "I'm confused about recursion. It feels too difficult for me."
+
+The adaptive selector again selected:
+
+**Supportive ✓**
+
+However, the response still developed into a relatively long explanation containing several recursion concepts and a code example.
+
+**Result: PARTIAL**
+
+The refinement influenced the response but did not sufficiently reduce the amount of information presented to the struggling learner.
+
+### Refinement 2 – Progressive Supportive Scaffolding
+
+The prompt was then refined to define a clearer progression for learners who explicitly expressed difficulty.
+
+The intended progression became:
+
+**Acknowledge → Reassure → One manageable learning step → Invite continuation → Gradually expand**
+
+The prompt instructed the companion to provide additional detail as the learner asked for it or showed readiness, rather than presenting the complete explanation immediately.
+
+### Refinement 3 – Consolidating Overlapping Instructions
+
+During further refinement, several Supportive instructions had begun to describe similar behaviours in slightly different ways.
+
+Rather than continuing to append additional rules, the relevant instructions were consolidated into a single progressive supportive scaffolding process.
+
+For a learner expressing confusion, frustration, discouragement, low confidence, or feeling overwhelmed, the refined prompt instructed the companion to:
+
+1. briefly acknowledge the learner's difficulty;
+2. provide natural reassurance without exaggeration;
+3. provide one simple explanation, example, or manageable next step;
+4. invite the learner to continue with the next small step when appropriate;
+5. provide additional technical detail gradually as the learner asks for it or shows readiness.
+
+The prompt also explicitly stated that the first response to a struggling learner should reduce complexity rather than immediately present several concepts, detailed code, or a complete technical explanation.
+
+### Retest Result
+
+The same recursion message was tested again.
+
+The response became shorter and simpler than the initial version. However, the companion still introduced a code example during the first response.
+
+This was inconsistent with the intended progressive scaffolding behaviour for a learner who had explicitly stated that the topic felt too difficult.
+
+**Result: PARTIAL**
+
+### Refinement 4 – Preventing Immediate Code for Explicit Difficulty
+
+A final targeted refinement was introduced.
+
+When the learner explicitly expresses confusion, frustration, anxiety, low confidence, or feeling overwhelmed, the first Supportive response should not provide code, a code block, or a detailed technical example unless the learner specifically asks for code.
+
+Instead, the first response should begin with reassurance and use a simple conceptual explanation or everyday analogy.
+
+This restriction applies to the initial Supportive response to explicit learner difficulty. It does not prevent the companion from providing code later when the learner requests it or demonstrates readiness for additional detail.
+
+### Validation Result
+
+The recursion test was repeated after this refinement.
+
+The resulting response:
+
+- remained in the Supportive style;
+- did not provide a code block;
+- used a simpler conceptual explanation;
+- used an everyday analogy;
+- reduced the immediate technical load;
+- and provided a more manageable introduction to the concept.
+
+This result was considered:
+
+**PASS ✓**
+
+### Generalisation Test
+
+To check whether the refinement was specific only to recursion, a different learning topic was tested.
+
+The learner stated:
+
+> "I'm trying to understand loops, but I keep getting confused. I feel like I'm not good at programming."
+
+The adaptive selector selected:
+
+**Supportive ✓**
+
+The generated response:
+
+- acknowledged the learner's low confidence;
+- provided natural reassurance;
+- avoided immediately presenting code;
+- used a simple analogy to explain repetition;
+- provided a manageable conceptual explanation;
+- and encouraged the learner to continue thinking about the concept.
+
+This test was also considered:
+
+**PASS ✓**
+
+### Interpretation
+
+The refinement process showed that interaction-style validation required evaluating both:
+
+1. whether the adaptive selector chose the intended style; and
+2. whether the generated response actually demonstrated the intended behaviour of that style.
+
+For the tested cases, the final Supportive prompt produced a clearer distinction between emotional/learning support and direct technical instruction.
+
+The final behaviour was achieved through prototype-driven prompt refinement. The specific progressive scaffolding sequence and the restriction on immediate code were researcher design decisions based on observed prototype behaviour rather than direct prescriptions from the literature.
+## 14. Directive Interaction Validation
+
+### Validation Objective
+
+After validating the refined Supportive behaviour, the same adaptive session was continued to examine whether the system could switch from Supportive to Directive when the learner's current need changed.
+
+The purpose was to test Directive behaviour under two different types of learner request:
+
+1. an explicit request for step-by-step guidance;
+2. a normal request for a direct conceptual comparison.
+
+### Test 1 – Explicit Step-by-Step Request
+
+Following the Supportive interaction about loops, the learner asked:
+
+> "Okay, can you explain step by step how a for loop works?"
+
+The adaptive selector classified the turn as:
+
+**Directive ✓**
+
+The response provided:
+
+- a direct explanation of a `for` loop;
+- a simple code example;
+- an ordered step-by-step breakdown;
+- an explanation of the loop variable and `range(3)`;
+- and an explanation of when the loop stops.
+
+### Interpretation
+
+The selected style matched the learner's explicit request for structured guidance.
+
+The response was longer than some previous responses, but this was considered appropriate for this test because the learner had specifically requested a step-by-step explanation.
+
+Therefore, response length alone was not treated as a problem in this case.
+
+**Result: PASS ✓**
+
+### Test 2 – Direct Comparison Request
+
+The same conversation was continued with:
+
+> "What is the difference between a for loop and a while loop?"
+
+The adaptive selector again classified the turn as:
+
+**Directive ✓**
+
+The response directly explained the main difference between the two loop types and provided examples for each.
+
+The response was somewhat detailed, but the additional information remained relevant to the learner's comparison request. No significant Directive-style problem was identified that required prompt refinement at this stage.
+
+**Result: PASS ✓**
+
+### Turn-by-Turn Behaviour
+
+These tests also demonstrated that the system could move from the previous Supportive interaction into Directive interaction when the learner changed from expressing difficulty to explicitly requesting information and guidance.
+
+Observed transition:
+
+**Supportive → Directive**
+
+The second Directive turn also showed that the selector could remain Directive when the learner continued to request direct explanatory information:
+
+**Supportive → Directive → Directive**
+
+### Interpretation
+
+For the tested dialogue, the Directive style behaved as intended when the learner requested:
+
+- explicit step-by-step guidance; and
+- a direct conceptual comparison.
+
+The tests also highlighted that response length should be interpreted in relation to the learner's request. A relatively detailed response may be appropriate when the learner explicitly asks for structured or comparative explanation.
+
+No Directive prompt modification was made as a result of these tests.
+## 15. Socratic Interaction Validation
+
+### Validation Objective
+
+After the Supportive and Directive tests, the same adaptive conversation was continued to examine whether the system could recognise a learner's emerging understanding and switch to Socratic interaction.
+
+The learner had already received direct explanations about `for` and `while` loops. The next test therefore focused on whether the learner's own interpretation of that information would be recognised as an opportunity for reasoning rather than another request for direct explanation.
+
+### Test – Learner Checks Emerging Understanding
+
+The learner stated:
+
+> "I think a for loop is better when I already know how many times something should repeat. Am I thinking about it correctly?"
+
+The adaptive selector classified the turn as:
+
+**Socratic ✓**
+
+The AI responded:
+
+> "Yes, that's a useful rule of thumb. What kind of situation can you think of where you would not know in advance how many repetitions are needed?"
+
+### Response Behaviour
+
+The response demonstrated the intended Socratic behaviour in several ways:
+
+- it acknowledged the useful part of the learner's current understanding;
+- it did not repeat the complete explanation of `for` and `while` loops;
+- it did not immediately provide the next answer;
+- it introduced one focused question;
+- and it encouraged the learner to reason about a situation in which the number of repetitions would not be known in advance.
+
+This allowed the learner's own reasoning to remain central to the interaction.
+
+**Result: PASS ✓**
+
+### Adaptive Transition Across the Same Session
+
+This test was particularly useful because it occurred in the same conversation as the previous Supportive and Directive tests.
+
+The observed sequence was:
+
+1. Learner expressed confusion and low confidence about loops → **Supportive**
+2. Learner requested a step-by-step explanation → **Directive**
+3. Learner requested a direct comparison → **Directive**
+4. Learner expressed and checked an emerging understanding → **Socratic**
+
+Observed adaptive sequence:
+
+**Supportive → Directive → Directive → Socratic**
+
+### Interpretation
+
+For this tested dialogue, the adaptive system demonstrated that the selected interaction style could change within the same session according to the learner's current interaction need.
+
+The Socratic turn also provided validation for the earlier refinement that expanded Socratic classification to recognise simple and natural expressions of emerging understanding.
+
+The learner did not need to use sophisticated reasoning language. A short statement expressing an interpretation and asking whether it was correct was sufficient for the selector to identify an opportunity for Socratic interaction.
+
+This result supports the intended turn-by-turn adaptive behaviour for the tested interaction.
+
+However, this successful Socratic entry did not establish that subsequent Socratic turns would always be classified correctly. The follow-up limitation identified in Prototype Observation 3 remains an open refinement issue.
 
