@@ -1142,4 +1142,165 @@ The learner did not need to use sophisticated reasoning language. A short statem
 This result supports the intended turn-by-turn adaptive behaviour for the tested interaction.
 
 However, this successful Socratic entry did not establish that subsequent Socratic turns would always be classified correctly. The follow-up limitation identified in Prototype Observation 3 remains an open refinement issue.
+## 16. Refinement 3 – Distinguishing Socratic Cognitive Uncertainty from Emotional Difficulty
+
+### Reason for the Refinement
+
+Prototype Observation 3 revealed a contextual classification problem during an active Socratic interaction.
+
+The AI had asked the learner a reasoning question. The learner responded:
+
+> "I'm not sure. I can't think of an example."
+
+The selector classified this turn as:
+
+**Supportive**
+
+However, the learner was not expressing frustration, anxiety, discouragement, low confidence, or feeling overwhelmed. The learner was simply unable to answer the preceding reasoning question.
+
+Under the intended Socratic interaction design, the expected behaviour was:
+
+**Question → learner is stuck → small scaffold or hint → another focused question**
+
+Therefore, a targeted refinement was introduced to distinguish cognitive uncertainty during a Socratic reasoning process from emotional difficulty requiring Supportive interaction.
+
+### Refinement 3
+
+The context rules in `adaptiveStyleSelector.js` were extended with a Socratic follow-up interpretation rule.
+
+The refinement clarified that short statements such as:
+
+- "I'm not sure."
+- "I don't know."
+- "I can't think of an example."
+
+should not automatically be treated as Supportive cues.
+
+When such a message is a direct response to a preceding reasoning question, the selector may use that immediately preceding interaction to interpret the learner's current need.
+
+If the learner is unable to answer the reasoning question but does not currently express emotional distress, the intended classification is Socratic. This allows the Socratic interaction to continue through a small hint, scaffold, or simpler focused question.
+
+If the learner instead expresses frustration, anxiety, discouragement, low confidence, or feeling overwhelmed, Supportive remains the intended style.
+
+The refinement also explicitly stated that this rule must not make Socratic interaction persistent. If the learner changes their current need, the selector should change styles accordingly.
+
+### Retest of the Original Failure Case
+
+A fresh session was started after restarting the backend and Unity Play Mode.
+
+The interaction began with a direct information request:
+
+> "Can you explain the difference between a for loop and a while loop?"
+
+Selected style:
+
+**Directive ✓**
+
+The learner then checked a simple emerging understanding:
+
+> "So a for loop is used when I know how many times I want to repeat something?"
+
+Selected style:
+
+**Socratic ✓**
+
+The AI acknowledged the learner's understanding and asked a reasoning question about choosing a loop for repeatedly asking for a password until the correct password was entered.
+
+The learner then responded with the original type of failure case:
+
+> "I'm not sure. I can't think of an example."
+
+After Refinement 3, the selected style was:
+
+**Socratic ✓**
+
+Instead of switching to Supportive, the AI provided a small scaffold by relating the situation to a `while` loop and then returned the reasoning task to the learner with a focused question about the loop condition.
+
+The interaction therefore followed:
+
+**Socratic question → learner stuck → Socratic scaffold → focused question**
+
+**Result: PASS ✓**
+
+### Continued Socratic Reasoning Test
+
+The learner then responded:
+
+> "I think it should be while the password is incorrect."
+
+The selector remained:
+
+**Socratic ✓**
+
+The AI acknowledged the learner's reasoning and continued with another focused question about what should happen inside the loop.
+
+This showed that the learner could continue reasoning after receiving the scaffold.
+
+**Result: PASS ✓**
+
+### Boundary Test 1 – Request for Direct Explanation
+
+A further test examined whether Refinement 3 had accidentally made Socratic interaction persistent.
+
+The learner explicitly requested direct help:
+
+> "I don't understand. Can you just explain it to me?"
+
+The selector changed to:
+
+**Directive ✓**
+
+The AI then provided a direct explanation and code example.
+
+This demonstrated that the selector did not remain Socratic simply because the preceding interaction had been Socratic.
+
+**Result: PASS ✓**
+
+### Boundary Test 2 – Emotional Difficulty
+
+The learner then stated:
+
+> "This is getting frustrating. I feel like I'm not good at this."
+
+The selector changed to:
+
+**Supportive ✓**
+
+The response acknowledged the learner's frustration, provided reassurance, simplified the concept, and avoided immediately increasing the technical complexity.
+
+This demonstrated that the new Socratic follow-up rule did not prevent the selector from recognising genuine emotional or confidence-related difficulty.
+
+**Result: PASS ✓**
+
+### Validation Summary
+
+The tested adaptive sequence was:
+
+**Directive → Socratic → Socratic → Socratic → Directive → Supportive**
+
+The tests demonstrated three important distinctions:
+
+- difficulty answering an active reasoning question without emotional distress → **Socratic**
+- explicit request for direct explanation → **Directive**
+- explicit frustration or low confidence → **Supportive**
+
+Before Refinement 3:
+
+**Socratic → learner unable to answer → Supportive ✗**
+
+After Refinement 3:
+
+**Socratic → learner unable to answer → Socratic scaffold ✓**
+
+### Interpretation
+
+Refinement 3 addressed the specific contextual limitation identified in Prototype Observation 3 for the tested dialogue.
+
+Importantly, the refinement did not make the previous interaction style automatically persistent. The preceding interaction was used only when necessary to interpret the meaning of an otherwise ambiguous learner response.
+
+The latest learner message remained the primary evidence for the style-selection decision.
+
+The successful boundary tests also showed that the selector could leave Socratic interaction when the learner's current need changed to either direct explanation or emotional support.
+
+The Socratic follow-up interpretation rule is a researcher design refinement derived from prototype testing. The current validation provides evidence for the tested interaction patterns but does not establish correct classification for every possible learner utterance.
 
