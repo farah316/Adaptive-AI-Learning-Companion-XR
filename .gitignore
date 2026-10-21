@@ -77,6 +77,14 @@ mono_crash.*
 *.unitypackage.meta
 *.app
 
+# XR Learning Companion backend / sensitive files
+.env
+.env.*
+node_modules/
+*.db
+*.db-journal
+uploads/
+
 # Crashlytics generated file
 crashlytics-build.properties
 
