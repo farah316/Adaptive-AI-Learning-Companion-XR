@@ -120,3 +120,23 @@ This should reduce interruptions caused by external task sheets and make the eva
 This iteration directly responds to the strongest actionable usability finding from the initial pilot evaluation.
 
 After implementation, the updated task workflow can be checked in the headset before continuing with further student and teacher evaluation.
+
+## Supervisor Feedback Before Implementation
+
+Before implementing the task-guidance interface, the proposed design and the findings from the initial pilot were discussed with the supervisor.
+
+The discussion supported providing testing guidance inside the XR environment, particularly because participants had experienced difficulty referring to external task instructions while wearing the headset.
+
+The supervisor also highlighted several additional considerations for the next evaluation:
+
+- Participants should not only repeat predefined questions.
+- The testing procedure should also allow participants to formulate and ask their own questions.
+- Simple and personally relatable questions can be used to help participants become familiar with Voice interaction before more structured tasks.
+- Testing questions should be appropriate for the participant group. Highly technical or abstract scenarios may be difficult for participants without a relevant background.
+- Controller use should be explained clearly before the main testing tasks.
+- A simple visual controller instruction guide should be considered because unfamiliarity with the XR controllers was observed during the pilot.
+- Future evaluation should include explicit feedback about the avatar's appearance, facial movement, and whether the embodied companion feels natural or uncanny.
+
+The supervisor also responded positively to the current speaking close-up interaction, where the learner's viewpoint moves toward the avatar rather than the avatar moving toward the learner.
+
+Based on this feedback, the next implementation will continue with the in-XR task-guidance concept while also considering participant onboarding and opportunities for participant-generated questions.
