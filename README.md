@@ -769,7 +769,7 @@ The detailed prototype-development history is maintained under:
 
 `02-prototype-development/development-iterations/`
 
-The LLM integration documentation currently contains **23 development iterations**.
+The LLM integration documentation currently contains **24 development iterations**.
 
 These iterations preserve the progression from early API integration to the current research-ready prototype.
 
