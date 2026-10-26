@@ -176,7 +176,67 @@ The LLM-based selector may also occasionally select a style that does not match 
 The Manual interaction mode provides an alternative in which the learner can explicitly select the preferred interaction style.
 
 ---
+## Adaptive Behaviour Test
 
+A short conversational test was conducted to verify whether the Adaptive mode could change interaction styles within the same session as the learner's expressed interaction need changed.
+
+The purpose of this test was not to evaluate learning outcomes, but to verify the intended behaviour of the adaptive style-selection mechanism during a continuous and natural conversation.
+
+### Turn 1 — Supportive
+
+The learner expressed difficulty and low confidence:
+
+> "I am starting to feel like maybe I am just not good at learning this stuff. What should I do?"
+
+**Selected style:** Supportive
+
+The system responded with reassurance, reduced the perceived complexity of the situation, and offered manageable ways to continue.
+
+This was consistent with the intended Supportive behaviour because the learner's primary need involved discouragement and low confidence.
+
+### Turn 2 — Directive
+
+Within the same conversation, the learner then changed the interaction need:
+
+> "Thanks, I think I just need clear instructions now. Can you give me three simple steps to start learning it?"
+
+**Selected style:** Directive
+
+The system changed from Supportive to Directive and provided three structured steps.
+
+This demonstrated that the previous Supportive selection did not persist automatically. The explicit request for clear instructions became the primary evidence for the new style-selection decision.
+
+### Turn 3 — Socratic
+
+The learner subsequently formed and tested an interpretation:
+
+> "I think learning one small topic at a time might work because it makes the whole subject feel less complicated. Is that the main idea?"
+
+**Selected style:** Socratic
+
+The system briefly acknowledged the learner's interpretation and followed it with a focused reasoning question:
+
+> "Which small topic would be the best starting point, and what makes you choose it?"
+
+This was consistent with the intended Socratic behaviour because the learner was no longer primarily requesting emotional support or direct instructions, but was developing and checking their own understanding.
+
+### Observed Adaptive Transition
+
+The three consecutive turns produced the following transition within the same session:
+
+**Low confidence / discouragement**  
+→ **Supportive**
+
+**Explicit request for structured guidance**  
+→ **Directive**
+
+**Developing and testing an understanding**  
+→ **Socratic**
+
+This test provides an implementation-level example of context-sensitive adaptation. The selected interaction style changed as the learner's expressed interaction need changed, rather than remaining fixed for the conversation or being determined only by isolated keywords.
+
+This test should not be interpreted as evidence that the adaptive mechanism will always select the most appropriate style. Natural learner messages can be ambiguous, and more than one pedagogical interpretation may sometimes be reasonable. The final user evaluation is therefore used to investigate how learners experience the Manual and Adaptive interaction modes in practice.
+---
 ## Relevance to the Thesis
 
 This adaptive interaction mechanism is particularly relevant to the first research question:
