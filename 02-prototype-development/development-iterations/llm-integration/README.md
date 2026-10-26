@@ -275,6 +275,19 @@ A controlled one-time retry was also introduced for the current TTS request when
 
 The existing avatar speech, lip-sync, and speaking close-up architecture was preserved.
 
+### Iteration 24 — Supportive Interaction Style Refinement
+
+File: `iteration-24-supportive-interaction-style-refinement.md`
+
+The Supportive interaction style was refined to create a clearer behavioural distinction from the Directive interaction style.
+
+The updated prompt places greater emphasis on warm acknowledgement, collaborative language, manageable learning support, learner choice, and gentle non-judgmental correction.
+
+The refinement preserves concise educational responses while reducing the tendency for Supportive interaction to behave like Directive guidance with only a warmer tone.
+
+The Adaptive style-selection mechanism itself was not changed. Follow-up testing confirmed that Adaptive mode could transition between Supportive, Directive, and Socratic styles within the same conversation as the learner's expressed interaction need changed.
+
+The latest refined Supportive prompt is preserved as `prompt-06-supportive-prompt-final-refinement.js`.
 
 ## Current Iteration Status
 
@@ -303,7 +316,7 @@ The existing avatar speech, lip-sync, and speaking close-up architecture was pre
 | 21 | In-XR user testing task guidance | Completed and headset validated |
 | 22 | Voice recording interaction refinement | Completed and headset validated |
 | 23 | TTS reliability and outdated-response handling | Implemented; continued validation through repeated Voice interaction |
-
+| 24 | Supportive interaction style refinement | Completed and behaviour validated |
 
 ## Current Prototype Capabilities
 
