@@ -775,6 +775,8 @@ These iterations preserve the progression from early API integration to the curr
 
 Important tested code states are preserved separately under the code-snapshot directories so that historical development documentation does not need to be overwritten.
 
+[Adaptive Interaction Design Rationale](02-prototype-development/adaptive-interaction-design-rationale.md) — Explains the context-sensitive selection of Supportive, Directive, and Socratic interaction styles, including natural conversation handling, ambiguity, and design limitations.
+
 ---
 
 ## Evaluation Documentation
