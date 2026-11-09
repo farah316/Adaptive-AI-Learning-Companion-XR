@@ -289,6 +289,31 @@ The Adaptive style-selection mechanism itself was not changed. Follow-up testing
 
 The latest refined Supportive prompt is preserved as `prompt-06-supportive-prompt-final-refinement.js`.
 
+### Iteration 25 — Post-Evaluation Task Panel Refinement
+
+File: `iteration-25-post-evaluation-task-panel-refinement.md`
+
+Following the first six final user evaluation sessions and supervisor feedback, the in-XR task guidance panel was revised to provide more academically relevant learning interactions.
+
+The panel title was finalized as **Task Panel**, and the panel was repositioned below the conversation panel. The final recorded Transform position is (4.3, 0.57, 2.2), with rotation (0, 0, 0).
+
+The revised panel contains seven entries: one introductory guidance screen and six optional activities:
+
+1. Data Security & Ethical Decision-Making
+2. AI in Healthcare
+3. Social Media Privacy
+4. General Conversation
+5. Would You Rather?
+6. AI-Generated Content
+
+The revised academic scenarios encourage discussion of ethical issues, privacy, security, reliability, responsibility, and critical reasoning. Participants can explore these topics using Supportive, Directive, and Socratic tutoring styles, with Text or Voice interaction as appropriate.
+
+The existing Previous/Next navigation and independent grabbable panel interaction were retained. No changes to the LLM tutoring algorithms, backend architecture, or database schema are documented as part of this iteration.
+
+The first six evaluation participants used the earlier task guidance configuration. Subsequent testing uses the revised configuration, and this distinction must be considered during evaluation analysis.
+
+---
+
 ## Current Iteration Status
 
 | Iteration | Main Focus | Status |
@@ -317,6 +342,7 @@ The latest refined Supportive prompt is preserved as `prompt-06-supportive-promp
 | 22 | Voice recording interaction refinement | Completed and headset validated |
 | 23 | TTS reliability and outdated-response handling | Implemented; continued validation through repeated Voice interaction |
 | 24 | Supportive interaction style refinement | Completed and behaviour validated |
+| 25 | Post-evaluation Task Panel refinement and academic ethics tasks | Completed; revised configuration prepared for subsequent evaluation |
 
 ## Current Prototype Capabilities
 
@@ -342,7 +368,10 @@ The current XR Learning Companion supports:
 - Controlled avatar speaking presentation
 - Speaking close-up interaction
 - In-XR testing guidance
-- Eight optional evaluation activities
+- Six optional evaluation activities in the revised Task Panel
+- Academic and ethical discussion scenarios covering Data Security, AI in Healthcare, Social Media Privacy, and AI-Generated Content
+- General Conversation and Socratic Would You Rather activities
+- One introductory guidance screen and Previous/Next task navigation
 - Independent movable conversation and task panels
 - Explicit Mic-to-Stop recording feedback
 - TTS outdated-response protection
@@ -389,20 +418,27 @@ The separation keeps prototype implementation history distinct from research eva
 
 ## Current Development Stage
 
-The prototype has progressed from early LLM integration to a research-ready XR interaction system.
+The XR Learning Companion has progressed from early LLM integration
+to a working XR prototype undergoing final user evaluation.
 
-The initial pilot evaluation has been completed and the main pilot-identified interaction issue concerning external task guidance has been addressed through the in-XR task panel.
+The initial pilot evaluation was completed, and the in-XR task
+guidance panel was introduced to address difficulties associated
+with external task instructions.
 
-The final evaluation design and questionnaire have been prepared.
+Six final user evaluation sessions were subsequently conducted
+using the earlier task guidance configuration.
 
-The current project stage is therefore focused on:
+Following these sessions and supervisor feedback, the Task Panel
+was revised to include academically relevant and ethical
+discussion scenarios.
 
-1. final user evaluation,
-2. structured questionnaire data collection,
-3. teacher interviews,
-4. evaluation analysis,
-5. documentation of findings and limitations, and
-6. thesis reporting.
+The revised configuration is intended for subsequent evaluation
+sessions. This change will be documented when analysing participant
+experiences across the two task guidance versions.
+
+The project is currently focused on further user evaluation,
+questionnaire data collection, teacher interviews, analysis,
+and thesis reporting.
 
 
 ## Next Step
@@ -424,3 +460,20 @@ The evaluation focuses on:
 Teacher interviews additionally examine educational potential, incorrect AI guidance, student dependency and critical thinking, teacher oversight, interaction design, privacy, data security, and requirements for real-world educational deployment.
 
 Final evaluation findings will be documented only after the corresponding participant sessions and teacher interviews have been completed and analysed.
+
+## Next Step (Updated)
+The next milestone is to continue final user evaluation using
+the revised Task Panel and collect academically relevant
+interaction examples, particularly for Socratic tutoring.
+
+Evaluation analysis will distinguish between participants who
+used the original task guidance configuration and those who
+used the revised configuration.
+
+Selected anonymized participant dialogues may be used in the
+thesis to illustrate tutoring-style behaviour, learner reasoning,
+and potential educational applications.
+
+Findings will be interpreted using interaction records,
+researcher observations, think-aloud comments, and questionnaire
+responses without claiming objectively measured learning gains.
