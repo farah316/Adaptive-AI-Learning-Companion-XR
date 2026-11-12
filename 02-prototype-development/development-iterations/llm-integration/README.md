@@ -462,64 +462,50 @@ This currently includes:
 The separation keeps prototype implementation history distinct from research evaluation design and findings.
 
 
+
 ## Current Development Stage
 
-The XR Learning Companion has progressed from early LLM integration
-to a working XR prototype undergoing final user evaluation.
+The XR Learning Companion has progressed from early LLM integration to a working XR prototype with completed initial user evaluation sessions.
 
-The initial pilot evaluation was completed, and the in-XR task
-guidance panel was introduced to address difficulties associated
-with external task instructions.
+The initial pilot evaluation was completed, followed by six formal participant evaluation sessions using the earlier task guidance configuration.
 
-Six final user evaluation sessions were subsequently conducted
-using the earlier task guidance configuration.
+Following these six sessions, the researcher introduced further prototype refinements based on researcher observations, participant feedback, and supervisor recommendations.
 
-Following these sessions and supervisor feedback, the Task Panel
-was revised to include academically relevant and ethical
-discussion scenarios.
+These refinements include:
 
-The revised configuration is intended for subsequent evaluation
-sessions. This change will be documented when analysing participant
-experiences across the two task guidance versions.
+- **Iteration 25:** Revised Task Panel with six optional learning activities, including academic and ethical discussion scenarios.
+- **Iteration 26:** User-controlled task activation and context-aware AI interaction, allowing the active task scenario to be provided automatically to the LLM.
+- **Iteration 27:** Automatic avatar eye blinking following feedback from one participant about the avatar's static appearance.
 
-The project is currently focused on further user evaluation,
-questionnaire data collection, teacher interviews, analysis,
-and thesis reporting.
+The new task-context functionality and avatar eye-blinking behaviour were functionally tested on Meta Quest 3S.
+
+The refined prototype has not yet undergone additional formal participant evaluation.
+
+The project is currently preparing for further user evaluation using the refined prototype, followed by analysis and MSc thesis reporting.
 
 
-## Next Step
+## Next Steps
 
-The next major milestone is the final evaluation of the XR Learning Companion.
+The next milestone is to conduct additional participant evaluation sessions using the refined XR Learning Companion.
 
-The evaluation focuses on:
+The additional evaluation will focus on:
 
-- XR usability
-- Text and Voice interaction
-- Supportive, Directive, and Socratic tutoring personalities
-- Manual and Adaptive tutoring
-- Avatar communication and appearance
-- In-XR task guidance
-- Overall learning experience
-- Participant preferences
-- Qualitative feedback
+- XR usability and interaction experience
+- Text and Voice communication
+- Supportive, Directive, and Socratic tutoring styles
+- Manual and Adaptive tutoring modes
+- Academic and ethical discussions using the revised Task Panel
+- User-controlled task activation and context-aware AI responses
+- Avatar communication, appearance, and eye-blinking behaviour
+- Perceived learning support and engagement
+- Participant preferences and qualitative feedback
 
-Teacher interviews additionally examine educational potential, incorrect AI guidance, student dependency and critical thinking, teacher oversight, interaction design, privacy, data security, and requirements for real-world educational deployment.
+Evaluation analysis will distinguish between the initial six participants who used the earlier task guidance configuration and subsequent participants who use the refined prototype.
 
-Final evaluation findings will be documented only after the corresponding participant sessions and teacher interviews have been completed and analysed.
+Selected anonymized participant dialogues may be used in the thesis to illustrate tutoring-style behaviour, learner reasoning, and potential educational applications.
 
-## Next Step (Updated)
-The next milestone is to continue final user evaluation using
-the revised Task Panel and collect academically relevant
-interaction examples, particularly for Socratic tutoring.
+Findings will be interpreted using interaction records, researcher observations, participant comments, and questionnaire responses.
 
-Evaluation analysis will distinguish between participants who
-used the original task guidance configuration and those who
-used the revised configuration.
+The study will not claim objectively measured improvements in learning outcomes.
 
-Selected anonymized participant dialogues may be used in the
-thesis to illustrate tutoring-style behaviour, learner reasoning,
-and potential educational applications.
-
-Findings will be interpreted using interaction records,
-researcher observations, think-aloud comments, and questionnaire
-responses without claiming objectively measured learning gains.
+The final evaluation findings will be documented after the additional participant sessions and relevant data analysis have been completed.
