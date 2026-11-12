@@ -796,19 +796,45 @@ Final evaluation findings will be added after the corresponding evaluation sessi
 
 ## Project Status
 
-**Status: Final Evaluation Stage**
+**Status: Initial Six Evaluation Sessions Completed; Refined Prototype Prepared for Additional User Evaluation**
 
-The main prototype implementation required for the planned user evaluation has been completed.
+The XR Learning Companion has progressed through prototype development, LLM integration, adaptive tutoring, text and voice interaction, embodied avatar implementation, and user evaluation.
 
-The project has progressed from preparation and early prototype development through LLM integration, educational interaction-style development, Manual and Adaptive tutoring, Text and Voice communication, embodied avatar interaction, research-session logging, pilot testing, and pilot-informed refinement.
+Six participants have completed the initial final user evaluation sessions.
 
-The current research stage focuses on:
+Following these sessions, the researcher introduced further refinements based on researcher observations, participant feedback, and supervisor recommendations.
 
-1. conducting the final participant evaluation,
-2. conducting teacher interviews,
-3. collecting structured and qualitative evaluation data,
-4. analysing participant and teacher feedback,
-5. documenting findings, limitations, and design implications,
-6. integrating the evaluation results into the final MSc thesis.
+### Post-Evaluation Development Refinements
 
-The final evaluation findings are not yet reported because data collection and analysis are still pending.
+- **Iteration 25:** Revised the Task Panel to include six optional learning activities, including academic and ethical discussion scenarios.
+- **Iteration 26:** Implemented user-controlled task activation and automatic transfer of the selected task scenario to the LLM, reducing the need for learners to manually explain the complete scenario.
+- **Iteration 27:** Implemented automatic avatar eye blinking following feedback from one participant about the avatar's static and potentially robotic appearance.
+
+The refined prototype has been functionally tested in Meta Quest 3S.
+
+### Additional User Evaluation
+
+The researcher plans to conduct additional user evaluation sessions using the refined prototype.
+
+These sessions will use the updated Academic Task Panel, user-controlled task activation, automatic task-context integration, and avatar eye-blinking functionality.
+
+The additional sessions will provide further evidence about usability, interaction experience, tutoring styles, and perceived learning support.
+
+The initial six evaluation sessions and the planned additional sessions will be documented separately to preserve the distinction between prototype versions.
+
+### Current Research Activities
+
+- Analysis of the initial six participant evaluation sessions.
+- Preparation for additional evaluation sessions using the refined prototype.
+- Collection and analysis of additional participant feedback.
+- Analysis of questionnaire responses and interaction records.
+- Documentation of prototype iterations, research findings, and limitations.
+- Preparation of the MSc thesis.
+
+### Evaluation Scope
+
+The research focuses on usability, user experience, engagement, and perceived learning support.
+
+The study does not claim objectively measured improvements in learning outcomes.
+
+No teacher interviews have been conducted as part of the study.
