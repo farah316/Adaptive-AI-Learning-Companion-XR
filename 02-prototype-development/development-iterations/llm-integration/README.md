@@ -312,6 +312,49 @@ The existing Previous/Next navigation and independent grabbable panel interactio
 
 The first six evaluation participants used the earlier task guidance configuration. Subsequent testing uses the revised configuration, and this distinction must be considered during evaluation analysis.
 
+## Iteration 26: User-Controlled Task Activation and Context-Aware AI
+
+Iteration 26 was informed by researcher observations during the final user evaluation phase. The researcher identified that learners needed to manually explain task scenarios to the AI companion, even though the scenarios were already displayed in the XR Task Guidance Panel.
+
+To reduce unnecessary interaction effort, a user-controlled task activation mechanism was introduced. When a learner selects "Use This Task", the active scenario is automatically included in the LLM request.
+
+### Code Snapshots
+
+- `unity-csharp/code-15-task-guidance-manager.cs`  
+  Implements task activation, deactivation, independent task navigation, and activation-button visibility.
+
+- `unity-csharp/code-16-task-aware-llm-manager.cs`  
+  Retrieves the active task context and includes it in the Unity-to-backend conversation request.
+
+- `backend-javascript/code-14-task-aware-backend-server.js`  
+  Receives the active scenario and integrates it into the LLM instructions while preserving the existing tutoring styles.
+
+- `prompt-engineering/prompt-07-task-context-instructions.js`  
+  Documents the task-context prompt instructions used to support scenario-related questions and follow-up interactions.
+
+### Validation
+
+The implementation was functionally tested in the Meta Quest 3S. Backend logs confirmed that active task context was transmitted and used during AI interactions.
+
+This refinement was not separately evaluated through a formal post-implementation participant study.
+
+## Iteration 27: Natural Avatar Eye Blinking
+
+Iteration 27 was informed by feedback from one participant during the final user evaluation phase. The participant raised the issue of eye blinking, drawing attention to the avatar's static facial appearance and potential robotic impression.
+
+The researcher introduced automatic eye blinking using the existing facial blend shapes.
+
+### Code Snapshot
+
+- `unity-csharp/code-17-avatar-eye-blink.cs`  
+  Implements automatic eye blinking using the `eyeBlinkLeft` and `eyeBlinkRight` blend shapes, randomized intervals, smooth transitions, and occasional double blinking.
+
+### Validation
+
+The feature was deployed and visually tested in the Meta Quest 3S. The researcher confirmed that automatic eye blinking was functioning.
+
+No separate formal participant evaluation was conducted to measure changes in perceived naturalness, engagement, or usability.
+
 ---
 
 ## Current Iteration Status
@@ -343,6 +386,9 @@ The first six evaluation participants used the earlier task guidance configurati
 | 23 | TTS reliability and outdated-response handling | Implemented; continued validation through repeated Voice interaction |
 | 24 | Supportive interaction style refinement | Completed and behaviour validated |
 | 25 | Post-evaluation Task Panel refinement and academic ethics tasks | Completed; revised configuration prepared for subsequent evaluation |
+| 26 | User-controlled task activation and context-aware AI interaction | Completed and headset validated |
+| 27 | Natural avatar eye blinking based on participant feedback | Completed and headset validated |
+
 
 ## Current Prototype Capabilities
 
