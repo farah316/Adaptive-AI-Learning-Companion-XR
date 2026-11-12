@@ -489,148 +489,6 @@ Participants can describe:
 The number of open-ended questions is intentionally limited to reduce questionnaire fatigue.
 
 
-## Teacher Perspective Evaluation
-
-Student/user feedback provides information about the direct experience of using the prototype.
-
-However, potential educational deployment also raises questions that students alone may not be able to evaluate.
-
-Semi-structured teacher interviews are therefore included to provide professional perspectives.
-
-
-## Core Teacher Interview Topics
-
-The same core topics are discussed with participating teachers to support comparison across interviews.
-
-
-### Educational Potential
-
-Teachers are asked about the potential benefits of using an AI-based XR learning companion in education.
-
-
-### Impact on Students
-
-The interview explores possible effects on:
-
-- Learning
-- Motivation
-- Engagement
-- Confidence
-
-
-### Impact on Teaching Practice
-
-Teachers are asked how systems of this type could influence everyday teaching practices and the responsibilities of teachers.
-
-
-### Tutoring Personalities
-
-Teachers are asked whether Supportive, Directive, and Socratic interaction could benefit different students or learning situations.
-
-
-### Adaptive Tutoring
-
-Teachers are asked about the educational implications of allowing an AI system to automatically adapt its tutoring personality.
-
-
-### Incorrect AI Guidance
-
-A specific concern is the possibility of AI-generated information being incorrect, misleading, or inappropriate.
-
-Teachers are therefore asked how incorrect AI guidance could affect students, particularly when students trust the AI response without questioning it.
-
-
-### Student Dependency and Critical Thinking
-
-Teachers are asked whether regular use of AI learning companions could:
-
-- Increase dependence on AI
-- Support independent learning
-- Support or reduce critical thinking
-
-The interview allows teachers to discuss the conditions that may influence these outcomes.
-
-
-### Teacher Oversight
-
-Teachers are asked what level of supervision or control would be necessary if AI-based XR tutors were introduced into real educational environments.
-
-
-### Trust and Responsibility
-
-The interviews explore factors that could increase or reduce teacher trust in AI-based learning companions.
-
-
-### Real-World Adoption
-
-Teachers are asked about practical barriers to introducing this type of system in schools or universities.
-
-
-### Prototype Improvement
-
-Teachers can identify improvements they consider necessary before systems of this type could be considered for real educational use.
-
-
-## HCI-Specific Teacher Perspective
-
-An additional set of questions is prepared for **Mina Alipour**, whose perspective is particularly relevant to Human-Computer Interaction.
-
-These questions extend the common teacher interview rather than replacing it.
-
-
-### Interaction Design and Usability
-
-The interview considers the interaction between:
-
-- Avatar
-- Text input
-- Voice input
-- Tutoring personalities
-- XR interface
-
-The discussion examines whether interaction-design decisions could affect usability or the learning experience.
-
-
-### Avatar and User Experience
-
-The interview also examines how:
-
-- Avatar appearance
-- Voice
-- Lip synchronization
-- Physical presence
-
-could influence:
-
-- Trust
-- Comfort
-- Engagement
-- Perception of the AI tutor
-
-
-## Data-Security-Specific Teacher Perspective
-
-Additional questions are prepared for **Ali Ebrahimi**, whose perspective is particularly relevant to Data Security.
-
-
-### Student Data and Privacy
-
-The interview considers the privacy and security implications of processing information such as:
-
-- Student questions
-- Voice input
-- Speech transcripts
-- Conversation history
-- Interaction information
-- Learning-related data
-
-The discussion considers the risks that should be addressed before deployment in a real educational environment.
-
-
-### Security Requirements for Deployment
-
-The interview also considers which technical or organisational safeguards would be necessary before an AI-based XR learning companion could be securely introduced in a school or university.
-
 
 ## Planned Analysis
 
@@ -686,28 +544,6 @@ Possible themes may include:
 Themes will be derived from the collected responses rather than assumed in advance.
 
 
-### Teacher Interviews
-
-Teacher interviews will be analysed qualitatively.
-
-Responses can be organized around themes such as:
-
-- Educational opportunities
-- Student engagement
-- Teacher role
-- AI reliability
-- Incorrect guidance
-- Critical thinking
-- AI dependency
-- Teacher oversight
-- Trust
-- Interaction design
-- Privacy
-- Data security
-- Deployment requirements
-
-The HCI-specific and Data-Security-specific responses can additionally provide expert perspectives that complement the general user evaluation.
-
 
 ## Evaluation Status
 
@@ -717,11 +553,8 @@ At this stage:
 - The in-XR task-guidance workflow is implemented.
 - The final task set is prepared.
 - The post-session Google Forms questionnaire is prepared.
-- Teacher interview questions are prepared.
-- HCI-specific interview questions are prepared.
-- Data-Security-specific interview questions are prepared.
 
-Final participant responses and teacher interview findings have not yet been documented.
+Final participant responses not yet been documented.
 
 Those results will be added only after the corresponding evaluation sessions have been completed and the collected data has been reviewed.
 
@@ -735,9 +568,7 @@ Combining:
 - User interaction data
 - Structured questionnaire responses
 - Open-ended participant feedback
-- Teacher perspectives
-- HCI perspective
-- Data-security perspective
+
 
 will support discussion of both the current prototype experience and the wider implications of AI-based embodied learning companions in educational contexts.
 
