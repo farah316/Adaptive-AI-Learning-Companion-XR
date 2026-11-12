@@ -403,9 +403,6 @@ The evaluation investigates:
 - overall user experience,
 - participant preferences,
 - qualitative feedback.
-
-Teacher interviews are also included to provide professional perspectives on educational use and broader deployment considerations.
-
 ---
 
 ## Research Questions and Evaluation Connection
@@ -573,58 +570,6 @@ The questionnaire covers:
 The avatar evaluation also considers whether the avatar appears natural, believable, professional, appropriate for learning, comfortable, strange, unsettling, or uncanny.
 
 Final evaluation results will only be documented after participant data collection and analysis are completed.
-
----
-
-## Teacher Interviews
-
-Semi-structured teacher interviews are included to complement the participant evaluation.
-
-Common interview topics include:
-
-- educational potential,
-- impact on students,
-- impact on teaching practice,
-- different tutoring personalities,
-- Adaptive AI tutoring,
-- incorrect or misleading AI guidance,
-- student dependency,
-- critical thinking,
-- teacher oversight,
-- trust and responsibility,
-- real-world adoption,
-- required improvements.
-
-Additional perspectives include:
-
-### Human-Computer Interaction
-
-HCI-oriented questions examine:
-
-- interaction design,
-- usability,
-- avatar interaction,
-- Text and Voice interaction,
-- avatar appearance,
-- voice,
-- lip synchronization,
-- comfort,
-- trust,
-- engagement.
-
-### Data Security
-
-Data-Security-oriented questions examine:
-
-- student data,
-- Voice data,
-- speech transcripts,
-- conversation history,
-- learning-related information,
-- privacy risks,
-- technical safeguards,
-- organisational safeguards,
-- requirements for real educational deployment.
 
 ---
 
