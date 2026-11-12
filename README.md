@@ -709,23 +709,26 @@ Multilingual interaction is not a primary evaluation objective of the current th
 - [x] TTS outdated-response protection
 - [x] Controlled one-time TTS retry
 
+
 ### Evaluation
 
 - [x] Initial pilot user testing
 - [x] Pilot observations documented
 - [x] Pilot-informed prototype refinements
 - [x] In-XR task guidance implemented
-- [x] Eight final evaluation activities prepared
+- [x] Eight final evaluation activities prepared for the initial evaluation version
 - [x] Final questionnaire prepared
-- [x] Final user-evaluation design documented
-- [x] Teacher interview design prepared
-- [x] HCI-specific teacher questions prepared
-- [x] Data-Security-specific teacher questions prepared
-- [ ] Conduct final participant evaluation
-- [ ] Conduct teacher interviews
+- [x] Initial final user-evaluation design documented
+- [x] Initial six participant evaluation sessions completed
+- [x] Initial evaluation observations documented
+- [x] Iteration 25: Task Panel revised with six optional learning activities
+- [x] Iteration 26: User-controlled task activation and context-aware AI implemented
+- [x] Iteration 27: Automatic avatar eye blinking implemented
+- [x] Refined prototype features functionally validated on Meta Quest 3S
+- [ ] Conduct additional participant evaluation using the refined prototype
 - [ ] Analyse questionnaire data
 - [ ] Analyse qualitative participant feedback
-- [ ] Analyse teacher interview findings
+- [ ] Compare findings across prototype versions, considering the differences in task guidance
 - [ ] Document final evaluation findings
 - [ ] Integrate evaluation findings into the thesis
 
